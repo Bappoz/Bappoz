@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 778 224" width="778" height="224" role="img" aria-label="Listening room">
+<title>Listening room</title>
+<style>
+text{font-family:system-ui,sans-serif;fill:#fff2dd}
+.label{font: bold 15px monospace;letter-spacing:2px;fill:#ffaf79}
+.artist{fill:#bcbada}
+@media(prefers-reduced-motion:no-preference){
+.spin{transform-origin:162px 112px;animation:spin 12s linear infinite}
+.pulse{transform-box:fill-box;transform-origin:center;animation:beat .72s ease-in-out infinite alternate}
+@keyframes beat{to{transform:scaleY(.24)}} @keyframes spin{to{transform:rotate(360deg)}}
+}
+</style>
+<defs>
+<linearGradient id="sky" x2="1" y2=".5"><stop stop-color="#673776"/><stop offset=".6" stop-color="#14152d"/></linearGradient>
+<linearGradient id="sunset" x2="0" y2="1"><stop stop-color="#452771"/><stop offset=".58" stop-color="#f16070"/><stop offset="1" stop-color="#ffbc72"/></linearGradient>
+<clipPath id="sleeve"><rect x="26" y="30" width="164" height="164" rx="6"/></clipPath>
+<clipPath id="name"><rect x="278" width="294" height="224"/></clipPath>
+<clipPath id="artist"><rect x="584" width="170" height="224"/></clipPath>
+<clipPath id="wide"><rect x="278" width="476" height="224"/></clipPath>
+</defs>
+<rect x="1" y="1" width="776" height="222" rx="16" fill="url(#sky)" stroke="#383959" stroke-width="2"/>
+<g class="">
+<circle cx="162" cy="112" r="83" fill="#09091a"/>
+<circle cx="162" cy="112" r="35" stroke="#292641" fill="none"/><circle cx="162" cy="112" r="39" stroke="#292641" fill="none"/><circle cx="162" cy="112" r="43" stroke="#292641" fill="none"/><circle cx="162" cy="112" r="47" stroke="#292641" fill="none"/><circle cx="162" cy="112" r="51" stroke="#292641" fill="none"/><circle cx="162" cy="112" r="55" stroke="#292641" fill="none"/><circle cx="162" cy="112" r="59" stroke="#292641" fill="none"/><circle cx="162" cy="112" r="63" stroke="#292641" fill="none"/><circle cx="162" cy="112" r="67" stroke="#292641" fill="none"/><circle cx="162" cy="112" r="71" stroke="#292641" fill="none"/><circle cx="162" cy="112" r="75" stroke="#292641" fill="none"/><circle cx="162" cy="112" r="79" stroke="#292641" fill="none"/>
+<path fill="#d0bafa" opacity=".19" d="M162 112l32 -76 24 16zM162 112l-32 76 -24 -16z"/>
+<circle cx="162" cy="112" r="33" fill="#ffaf79"/>
+</g>
+<g clip-path="url(#sleeve)">
+<rect x="26" y="30" width="164" height="164" fill="url(#sunset)"/>
+<circle cx="108" cy="124" r="40" fill="#ffde93"/>
+<path fill="#562653" d="M26 125h164v5H26zm0 13h164v7H26z"/>
+<path fill="#181531" d="M26 130l30 16 65 13 69-29v64H26Z"/>
+<path fill="#ffecbe" d="M58 56h4v5h5v4h-5v5h-4v-5h-5v-4h5zM151 81h4v4h-4z"/>
+
+</g>
+<text x="278" y="44" class="label">LISTENING ROOM</text>
+
+<g clip-path="url(#wide)">
+<text x="278" y="96" font-size="29" font-weight="700">Between tracks</text>
+<text x="278" y="129" font-size="20" class="artist">Open Spotify</text>
+</g>
+
+
+<rect x="278" y="170.0" width="4" height="6" rx="2" fill="#ffaf79" class="" style="animation-delay:-0ms"/>
+
+
+<rect x="286" y="161.0" width="4" height="24" rx="2" fill="#ffaf79" class="" style="animation-delay:-137ms"/>
+
+
+<rect x="294" y="161.5" width="4" height="23" rx="2" fill="#ffaf79" class="" style="animation-delay:-274ms"/>
+
+
+<rect x="302" y="155.0" width="4" height="36" rx="2" fill="#ffaf79" class="" style="animation-delay:-411ms"/>
+
+
+<rect x="310" y="158.0" width="4" height="30" rx="2" fill="#ffaf79" class="" style="animation-delay:-548ms"/>
+
+
+<rect x="318" y="154.0" width="4" height="38" rx="2" fill="#ffaf79" class="" style="animation-delay:-685ms"/>
+
+
+<rect x="326" y="159.5" width="4" height="27" rx="2" fill="#ffaf79" class="" style="animation-delay:-822ms"/>
+
+
+<rect x="334" y="158.0" width="4" height="30" rx="2" fill="#ffaf79" class="" style="animation-delay:-959ms"/>
+
+
+<rect x="342" y="166.0" width="4" height="14" rx="2" fill="#ffaf79" class="" style="animation-delay:-1096ms"/>
+
+
+<rect x="350" y="167.0" width="4" height="12" rx="2" fill="#ffaf79" class="" style="animation-delay:-1233ms"/>
+
+
+<rect x="358" y="161.0" width="4" height="24" rx="2" fill="#ffaf79" class="" style="animation-delay:-1370ms"/>
+
+
+<rect x="366" y="164.5" width="4" height="17" rx="2" fill="#ffaf79" class="" style="animation-delay:-107ms"/>
+
+
+<rect x="374" y="161.0" width="4" height="24" rx="2" fill="#ffaf79" class="" style="animation-delay:-244ms"/>
+
+
+<rect x="382" y="167.0" width="4" height="12" rx="2" fill="#ffaf79" class="" style="animation-delay:-381ms"/>
+
+
+<rect x="390" y="166.0" width="4" height="14" rx="2" fill="#ffaf79" class="" style="animation-delay:-518ms"/>
+
+
+<rect x="398" y="158.0" width="4" height="30" rx="2" fill="#ffaf79" class="" style="animation-delay:-655ms"/>
+
+
+<rect x="406" y="159.5" width="4" height="27" rx="2" fill="#ffaf79" class="" style="animation-delay:-792ms"/>
+
+
+<rect x="414" y="154.0" width="4" height="38" rx="2" fill="#ffaf79" class="" style="animation-delay:-929ms"/>
+
+
+<rect x="422" y="158.0" width="4" height="30" rx="2" fill="#ffaf79" class="" style="animation-delay:-1066ms"/>
+
+
+<rect x="430" y="155.0" width="4" height="36" rx="2" fill="#ffaf79" class="" style="animation-delay:-1203ms"/>
+
+
+<rect x="438" y="161.5" width="4" height="23" rx="2" fill="#ffaf79" class="" style="animation-delay:-1340ms"/>
+
+
+<rect x="446" y="161.0" width="4" height="24" rx="2" fill="#ffaf79" class="" style="animation-delay:-77ms"/>
+
+
+<rect x="454" y="170.0" width="4" height="6" rx="2" fill="#ffaf79" class="" style="animation-delay:-214ms"/>
+
+
+<rect x="462" y="155.5" width="4" height="35" rx="2" fill="#ffaf79" class="" style="animation-delay:-351ms"/>
+
+
+<rect x="470" y="167.0" width="4" height="12" rx="2" fill="#ffaf79" class="" style="animation-delay:-488ms"/>
+
+
+<rect x="478" y="155.0" width="4" height="36" rx="2" fill="#ffaf79" class="" style="animation-delay:-625ms"/>
+
+
+<rect x="486" y="169.0" width="4" height="8" rx="2" fill="#ffaf79" class="" style="animation-delay:-762ms"/>
+
+
+<rect x="494" y="159.5" width="4" height="27" rx="2" fill="#ffaf79" class="" style="animation-delay:-899ms"/>
+
+
+<rect x="502" y="159.5" width="4" height="27" rx="2" fill="#ffaf79" class="" style="animation-delay:-1036ms"/>
+
+
+<rect x="510" y="169.0" width="4" height="8" rx="2" fill="#ffaf79" class="" style="animation-delay:-1173ms"/>
+
+
+<rect x="518" y="155.0" width="4" height="36" rx="2" fill="#ffaf79" class="" style="animation-delay:-1310ms"/>
+
+
+<rect x="526" y="167.0" width="4" height="12" rx="2" fill="#ffaf79" class="" style="animation-delay:-47ms"/>
+
+
+<rect x="534" y="155.5" width="4" height="35" rx="2" fill="#ffaf79" class="" style="animation-delay:-184ms"/>
+
+
+<rect x="542" y="170.0" width="4" height="6" rx="2" fill="#ffaf79" class="" style="animation-delay:-321ms"/>
+
+
+<rect x="550" y="161.0" width="4" height="24" rx="2" fill="#ffaf79" class="" style="animation-delay:-458ms"/>
+
+
+<rect x="558" y="161.5" width="4" height="23" rx="2" fill="#ffaf79" class="" style="animation-delay:-595ms"/>
+
+
+<rect x="566" y="155.0" width="4" height="36" rx="2" fill="#ffaf79" class="" style="animation-delay:-732ms"/>
+
+
+<rect x="574" y="158.0" width="4" height="30" rx="2" fill="#ffaf79" class="" style="animation-delay:-869ms"/>
+
+
+<rect x="582" y="154.0" width="4" height="38" rx="2" fill="#ffaf79" class="" style="animation-delay:-1006ms"/>
+
+
+<rect x="590" y="159.5" width="4" height="27" rx="2" fill="#ffaf79" class="" style="animation-delay:-1143ms"/>
+
+
+<rect x="598" y="158.0" width="4" height="30" rx="2" fill="#af96dd" class="" style="animation-delay:-1280ms"/>
+
+
+<rect x="606" y="166.0" width="4" height="14" rx="2" fill="#af96dd" class="" style="animation-delay:-17ms"/>
+
+
+<rect x="614" y="167.0" width="4" height="12" rx="2" fill="#af96dd" class="" style="animation-delay:-154ms"/>
+
+
+<rect x="622" y="161.0" width="4" height="24" rx="2" fill="#af96dd" class="" style="animation-delay:-291ms"/>
+
+
+<rect x="630" y="164.5" width="4" height="17" rx="2" fill="#af96dd" class="" style="animation-delay:-428ms"/>
+
+
+<rect x="638" y="161.0" width="4" height="24" rx="2" fill="#af96dd" class="" style="animation-delay:-565ms"/>
+
+
+<rect x="646" y="167.0" width="4" height="12" rx="2" fill="#af96dd" class="" style="animation-delay:-702ms"/>
+
+
+<rect x="654" y="166.0" width="4" height="14" rx="2" fill="#af96dd" class="" style="animation-delay:-839ms"/>
+
+
+<rect x="662" y="158.0" width="4" height="30" rx="2" fill="#af96dd" class="" style="animation-delay:-976ms"/>
+
+
+<rect x="670" y="159.5" width="4" height="27" rx="2" fill="#af96dd" class="" style="animation-delay:-1113ms"/>
+
+
+<rect x="678" y="154.0" width="4" height="38" rx="2" fill="#af96dd" class="" style="animation-delay:-1250ms"/>
+
+
+<rect x="686" y="158.0" width="4" height="30" rx="2" fill="#af96dd" class="" style="animation-delay:-1387ms"/>
+
+
+<rect x="694" y="155.0" width="4" height="36" rx="2" fill="#af96dd" class="" style="animation-delay:-124ms"/>
+
+
+<rect x="702" y="161.5" width="4" height="23" rx="2" fill="#af96dd" class="" style="animation-delay:-261ms"/>
+
+
+<rect x="710" y="161.0" width="4" height="24" rx="2" fill="#af96dd" class="" style="animation-delay:-398ms"/>
+
+
+<rect x="718" y="170.0" width="4" height="6" rx="2" fill="#af96dd" class="" style="animation-delay:-535ms"/>
+
+
+<rect x="726" y="155.5" width="4" height="35" rx="2" fill="#af96dd" class="" style="animation-delay:-672ms"/>
+
+
+<rect x="734" y="167.0" width="4" height="12" rx="2" fill="#af96dd" class="" style="animation-delay:-809ms"/>
+
+
+<rect x="742" y="155.0" width="4" height="36" rx="2" fill="#af96dd" class="" style="animation-delay:-946ms"/>
+
+
+</svg>

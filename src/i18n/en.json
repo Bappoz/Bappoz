@@ -6,7 +6,8 @@
     "projects": "Projects",
     "activity": "Activity",
     "contact": "Contact",
-    "resume": "Resume"
+    "resume": "Resume",
+    "chess": "Chess"
   },
   "hero": {
     "role": "Software & AI & Data Engineer",
@@ -39,8 +40,8 @@
   "about": {
     "label": "About",
     "title": "An engineer focused on correctness, performance and systems that matter.",
-    "p1": "I'm a Software Engineering student at the University of Brasília (FCTE), currently in my 6th semester. I work across web development, software in high- and low-level languages, ETL and web scraping, plus data standardization to support decision-making.",
-    "p2": "I have hands-on experience with Docker, AWS and Git, work in agile teams and was awarded at an MLH international hackathon. I like going deep: compilers, graphics engines, blockchain and computer vision in Rust.",
+    "p1": "I study Software Engineering at the University of Brasília’s Gama campus. At DBS Web, I work as an AI engineer integrating language models into web apps.",
+    "p2": "My team won an MLH award for Nexo, a tool for understanding large codebases. When I want to see how things work under the hood, I write compilers and graphics engines in Rust.",
     "fact_focus": "Focus",
     "fact_focus_v": "Low-level systems, AI & Fullstack",
     "fact_lang": "Languages",
@@ -66,6 +67,21 @@
     "title": "Where I put it all to work.",
     "present": "Present",
     "jobs": [
+      {
+        "role": "AI Engineer",
+        "company": "DBS Web",
+        "period": "Current",
+        "intro": "I build AI features for web applications and automate tasks that teams handle every day.",
+        "points": [
+          "I connect language models to APIs and application data.",
+          "I turn manual steps into workflows that teams can monitor and review."
+        ],
+        "tags": [
+          "Applied AI",
+          "APIs",
+          "Automation"
+        ]
+      },
       {
         "role": "Software Requirements Teaching Assistant",
         "company": "University of Brasília",
@@ -111,7 +127,11 @@
           "Maintained a continuous focus on code quality, reliability and maintainability for high-value products."
         ],
         "href": "https://dwcorp.com.br/en/terms",
-        "tags": ["Custom software", "Integrations", "Agile methods"]
+        "tags": [
+          "Custom software",
+          "Integrations",
+          "Agile methods"
+        ]
       },
       {
         "role": "Data Engineer",
@@ -124,7 +144,12 @@
           "Standardized and delivered the data in Excel workbooks to support researcher outreach and recruitment at UniSER/UnB."
         ],
         "href": "https://www.uniserunb.com/",
-        "tags": ["Web scraping", "ETL", "Google Scholar", "Excel"]
+        "tags": [
+          "Web scraping",
+          "ETL",
+          "Google Scholar",
+          "Excel"
+        ]
       }
     ],
     "events_title": "Talks & Events",
@@ -239,10 +264,62 @@
   },
   "chess": {
     "label": "Off the code",
-    "title": "Chess, when the compiler rests.",
+    "title": "One more game?",
     "targeting": "Targeting",
     "rapid": "rapid",
-    "blitz": "blitz"
+    "blitz": "blitz",
+    "replay": "Latest game",
+    "start": "Starting position",
+    "back": "Previous move",
+    "next": "Next move",
+    "play": "Play",
+    "pause": "Pause",
+    "move": "Move",
+    "finish": "Final position",
+    "cards": "Build a card",
+    "theme": "Theme",
+    "layout": "Layout",
+    "copy": "Copy Markdown",
+    "copied": "Copied!",
+    "tip": "Use these stats or replace the URL with your fork’s.",
+    "loading": "Loading game…",
+    "board": "Board",
+    "versus": "vs.",
+    "music": "On the turntable",
+    "track": "Open in Spotify",
+    "modes": [
+      "Studio",
+      "Log",
+      "Last game",
+      "Openings",
+      "Activity",
+      "Summary",
+      "Rapid",
+      "Blitz",
+      "Bullet",
+      "Daily"
+    ],
+    "puzzle": "Mate in one",
+    "reset": "Exit challenge",
+    "solved": "Checkmate!",
+    "where": "Now pick the destination.",
+    "again": "Try another piece.",
+    "find": "Recreate the game’s checkmate. Select the piece.",
+    "pieces": {
+      "p": "black pawn",
+      "n": "black knight",
+      "b": "black bishop",
+      "r": "black rook",
+      "q": "black queen",
+      "k": "black king",
+      "P": "white pawn",
+      "N": "white knight",
+      "B": "white bishop",
+      "R": "white rook",
+      "Q": "white queen",
+      "K": "white king",
+      "empty": "empty"
+    }
   },
   "design": {
     "portfolio": "Portfolio / 2026",
@@ -256,11 +333,11 @@
     "profileEducation": "Software Engineering · UnB",
     "profileCaption": "The person behind the code.",
     "focusLine": "Web · Systems · Data & AI",
-    "menuNote": "Ideas take shape.\nCode finds purpose.",
+    "menuNote": "Brasília, Brazil",
     "pageTitle": "Lucas Zanetti — Software & AI & Data Engineer",
-    "metaDescription": "Lucas Andrade Zanetti’s portfolio. Fullstack development, Rust systems, data and artificial intelligence. Brasília, Brazil.",
-    "projectsTitle": "Code that became reality.",
-    "projectsIntro": "From a Rust compiler to AI products. A selection of things I enjoy building.",
+    "metaDescription": "I build AI applications at DBS Web and study Software Engineering at the University of Brasília.",
+    "projectsTitle": "Selected projects",
+    "projectsIntro": "Select a project to explore the implementation, contributors and code.",
     "filterLabel": "Filter projects",
     "selectProject": "Explore {{name}}",
     "category_systems": "Systems & low-level",
@@ -274,26 +351,26 @@
     "previous": "Previous page",
     "next": "Next page",
     "page": "Page {{number}}",
-    "aboutTitle1": "Curiosity is the starting point.",
-    "aboutTitle2": "Engineering is the way forward.",
+    "aboutTitle1": "AI at work.",
+    "aboutTitle2": "Rust for fun.",
     "experienceLink": "Explore my journey",
-    "stackTitle": "A good idea. The right tools.",
+    "stackTitle": "Developer toolkit",
     "stackIntro": "Languages, infrastructure and services that are part of my everyday work.",
     "pauseLogos": "Pause technology carousel",
     "resumeLogos": "Resume technology carousel",
-    "experienceTitle": "Learning by doing. And sharing.",
+    "experienceTitle": "Experience",
     "experienceIntro": "Professional experience, team projects and conversations beyond the editor.",
     "eventsNote": "Code connects people, too.",
     "videoTitle": "Nexo — MLH Hacktown presentation",
     "videoLoading": "Loading presentation…",
     "watchYoutube": "Open on YouTube",
-    "activityTitle": "A little, every day.",
+    "activityTitle": "A year on GitHub",
     "openGithub": "View GitHub profile",
     "lastYear": "Last 12 months",
     "githubSource": "Public data from GitHub",
     "chessLink": "My Chess.com profile",
-    "contactTitle1": "Have an idea?",
-    "contactTitle2": "Let’s build it.",
+    "contactTitle1": "Let’s",
+    "contactTitle2": "talk.",
     "copyEmail": "Copy email address",
     "copied": "Email copied",
     "copyError": "Could not copy. Select the address above.",
@@ -313,7 +390,7 @@
     "gardenPause": "Pause animated garden",
     "gardenPlay": "Play animated garden",
     "gardenCredit": "Ink Garden · Serafim / 21st.dev",
-    "contactNote": "A conversation can be the start of something good.",
+    "contactNote": "What do you have in mind?",
     "contactSubject": "What shall we talk about?",
     "contactTopics": [
       "A new project",
@@ -412,5 +489,20 @@
     "source": "Certificates on LinkedIn",
     "credential": "Credential",
     "view": "View {{name}} on LinkedIn"
+  },
+  "studio": {
+    "first": "Lucas",
+    "last": "Zanetti",
+    "handle": "bappoz",
+    "art": "My pixel art studio overlooking Brasília at sunset.",
+    "role": "AI Engineer",
+    "bio": "I build AI applications at DBS Web and study Software Engineering at the University of Brasília.",
+    "on": "Sound on",
+    "off": "Sound off",
+    "noAudio": "Audio unavailable",
+    "pet": "Pet the cat",
+    "heart": "♥",
+    "night": "Night mode!",
+    "lang": "Mudar para português"
   }
 }

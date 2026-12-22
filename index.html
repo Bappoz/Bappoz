@@ -2,9 +2,9 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" href="%BASE_URL%brand/favicon-32.png" type="image/png" />
+    <link rel="icon" href="%BASE_URL%brand/cat.svg" type="image/svg+xml" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#e4d7b0" />
+    <meta name="theme-color" content="#0b091d" />
     <meta
       name="description"
       content="Lucas Andrade Zanetti — Software & AI & Data Engineer. Rust, low-level systems, AI and fullstack. UnB (FCTE)."
@@ -18,7 +18,7 @@
       content="Software & AI & Data Engineer. Rust, low-level systems, AI and fullstack."
     />
     <meta property="og:type" content="website" />
-    <link rel="preload" as="image" href="%BASE_URL%portraits/lucas.png" />
+    <link rel="preload" as="image" href="%BASE_URL%studio.webp" />
     <title>Lucas Andrade Zanetti — Software & AI & Data Engineer</title>
     <link rel="apple-touch-icon" href="%BASE_URL%brand/favicon-180.png" />
     <script>
@@ -29,7 +29,7 @@
           path === lab || path === `${lab}/index.html` ? "lab" : "software";
         try {
           document.documentElement.dataset.theme =
-            localStorage.getItem("portfolio-theme") === "dark"
+            localStorage.getItem("portfolio-theme") !== "light"
               ? "dark"
               : "light";
         } catch {}

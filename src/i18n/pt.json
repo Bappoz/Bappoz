@@ -6,7 +6,8 @@
     "projects": "Projetos",
     "activity": "Atividade",
     "contact": "Contato",
-    "resume": "Currículo"
+    "resume": "Currículo",
+    "chess": "Xadrez"
   },
   "hero": {
     "role": "Engenheiro de Software & IA & Dados",
@@ -39,8 +40,8 @@
   "about": {
     "label": "Sobre",
     "title": "Engenheiro focado em corretude, performance e sistemas que importam.",
-    "p1": "Sou estudante de Engenharia de Software na Universidade de Brasília (FCTE), atualmente no 6º semestre. Trabalho com desenvolvimento web, softwares em linguagens de alto e baixo nível, ETL e web scraping, além de padronização de dados para suporte a decisões.",
-    "p2": "Tenho experiência com Docker, AWS e Git, trabalho em equipes ágeis e fui premiado em hackathon internacional da MLH. Gosto de ir fundo: compiladores, engines gráficas, blockchain e visão computacional em Rust.",
+    "p1": "Estudo Engenharia de Software na UnB, no campus do Gama. Na DBS Web, trabalho como engenheiro de IA, integrando modelos de linguagem a aplicações web.",
+    "p2": "No hackathon da MLH, minha equipe foi premiada pelo Nexo, que ajuda a entender grandes bases de código. Quando quero entender como as coisas funcionam por dentro, escrevo compiladores e motores gráficos em Rust.",
     "fact_focus": "Foco",
     "fact_focus_v": "Sistemas de baixo nível, IA & Fullstack",
     "fact_lang": "Idiomas",
@@ -66,6 +67,21 @@
     "title": "Onde apliquei tudo isso.",
     "present": "Presente",
     "jobs": [
+      {
+        "role": "Engenheiro de IA",
+        "company": "DBS Web",
+        "period": "Atualmente",
+        "intro": "Desenvolvo recursos de inteligência artificial para aplicações web e automatizo tarefas que fazem parte da rotina das equipes.",
+        "points": [
+          "Integro modelos de linguagem a APIs e aos dados das aplicações.",
+          "Transformo etapas manuais em fluxos que as equipes podem acompanhar e revisar."
+        ],
+        "tags": [
+          "IA aplicada",
+          "APIs",
+          "Automação"
+        ]
+      },
       {
         "role": "Monitor de Requisitos de Software",
         "company": "Universidade de Brasília",
@@ -111,7 +127,11 @@
           "Cuidado contínuo com qualidade de código, confiabilidade e manutenção para sustentar produtos de alto valor agregado."
         ],
         "href": "https://dwcorp.com.br/en/terms",
-        "tags": ["Software sob medida", "Integrações", "Métodos ágeis"]
+        "tags": [
+          "Software sob medida",
+          "Integrações",
+          "Métodos ágeis"
+        ]
       },
       {
         "role": "Engenheiro de Dados",
@@ -124,7 +144,12 @@
           "Padronização e entrega dos dados em planilhas Excel para apoiar a prospecção e o recrutamento de pesquisadores pela UniSER/UnB."
         ],
         "href": "https://www.uniserunb.com/",
-        "tags": ["Web scraping", "ETL", "Google Scholar", "Excel"]
+        "tags": [
+          "Web scraping",
+          "ETL",
+          "Google Scholar",
+          "Excel"
+        ]
       }
     ],
     "events_title": "Palestras & Eventos",
@@ -239,10 +264,62 @@
   },
   "chess": {
     "label": "Fora do código",
-    "title": "Xadrez, quando o compilador descansa.",
+    "title": "Mais uma partida?",
     "targeting": "Mirando",
     "rapid": "rápido",
-    "blitz": "blitz"
+    "blitz": "blitz",
+    "replay": "Última partida",
+    "start": "Posição inicial",
+    "back": "Lance anterior",
+    "next": "Próximo lance",
+    "play": "Reproduzir",
+    "pause": "Pausar",
+    "move": "Lance",
+    "finish": "Posição final",
+    "cards": "Monte seu cartão",
+    "theme": "Tema",
+    "layout": "Formato",
+    "copy": "Copiar Markdown",
+    "copied": "Copiado!",
+    "tip": "Use estes dados ou troque o endereço pelo do seu fork.",
+    "loading": "Carregando partida…",
+    "board": "Tabuleiro",
+    "versus": "contra",
+    "music": "Na vitrola",
+    "track": "Abrir no Spotify",
+    "modes": [
+      "Estúdio",
+      "Histórico",
+      "Última partida",
+      "Aberturas",
+      "Atividade",
+      "Resumo",
+      "Rápido",
+      "Blitz",
+      "Bullet",
+      "Diário"
+    ],
+    "puzzle": "Mate em um",
+    "reset": "Sair do desafio",
+    "solved": "Xeque-mate!",
+    "where": "Agora escolha a casa de destino.",
+    "again": "Tente outra peça.",
+    "find": "Recrie o mate da partida. Selecione a peça.",
+    "pieces": {
+      "p": "peão preto",
+      "n": "cavalo preto",
+      "b": "bispo preto",
+      "r": "torre preta",
+      "q": "dama preta",
+      "k": "rei preto",
+      "P": "peão branco",
+      "N": "cavalo branco",
+      "B": "bispo branco",
+      "R": "torre branca",
+      "Q": "dama branca",
+      "K": "rei branco",
+      "empty": "vazia"
+    }
   },
   "design": {
     "portfolio": "Portfólio / 2026",
@@ -256,11 +333,11 @@
     "profileEducation": "Engenharia de Software · UnB",
     "profileCaption": "O dev por trás do código.",
     "focusLine": "Web · Sistemas · Dados & IA",
-    "menuNote": "Ideias ganham forma.\nCódigo ganha propósito.",
+    "menuNote": "Brasília, Brasil",
     "pageTitle": "Lucas Zanetti — Software & AI & Data Engineer",
-    "metaDescription": "Portfólio de Lucas Andrade Zanetti. Desenvolvimento fullstack, sistemas em Rust, dados e inteligência artificial. Brasília, Brasil.",
-    "projectsTitle": "Código que virou realidade.",
-    "projectsIntro": "De um compilador em Rust a produtos com IA. Uma seleção do que gosto de construir.",
+    "metaDescription": "Desenvolvo aplicações de IA na DBS Web e estudo Engenharia de Software na UnB.",
+    "projectsTitle": "Projetos em destaque",
+    "projectsIntro": "Escolha um projeto para ver como funciona, quem participou e o código.",
     "filterLabel": "Filtrar projetos",
     "selectProject": "Explorar {{name}}",
     "category_systems": "Sistemas & baixo nível",
@@ -274,26 +351,26 @@
     "previous": "Página anterior",
     "next": "Próxima página",
     "page": "Página {{number}}",
-    "aboutTitle1": "Curiosidade como ponto de partida.",
-    "aboutTitle2": "Engenharia como caminho.",
+    "aboutTitle1": "IA no trabalho.",
+    "aboutTitle2": "Rust por diversão.",
     "experienceLink": "Conheça minha trajetória",
-    "stackTitle": "Uma boa ideia. As ferramentas certas.",
+    "stackTitle": "Minha bancada",
     "stackIntro": "Linguagens, infraestrutura e serviços que fazem parte do meu dia a dia.",
     "pauseLogos": "Pausar carrossel de tecnologias",
     "resumeLogos": "Continuar carrossel de tecnologias",
-    "experienceTitle": "Aprender fazendo. E compartilhando.",
+    "experienceTitle": "Meu percurso",
     "experienceIntro": "Experiências profissionais, projetos em equipe e conversas fora do editor.",
     "eventsNote": "O código também conecta pessoas.",
     "videoTitle": "Nexo — apresentação no MLH Hacktown",
     "videoLoading": "Carregando apresentação…",
     "watchYoutube": "Abrir no YouTube",
-    "activityTitle": "Um pouco, todos os dias.",
+    "activityTitle": "Um ano no GitHub",
     "openGithub": "Ver perfil no GitHub",
     "lastYear": "Últimos 12 meses",
     "githubSource": "Dados públicos do GitHub",
     "chessLink": "Meu perfil no Chess.com",
-    "contactTitle1": "Tem uma ideia?",
-    "contactTitle2": "Vamos construir.",
+    "contactTitle1": "Vamos",
+    "contactTitle2": "conversar?",
     "copyEmail": "Copiar endereço de e-mail",
     "copied": "E-mail copiado",
     "copyError": "Não foi possível copiar. Selecione o endereço acima.",
@@ -313,7 +390,7 @@
     "gardenPause": "Pausar jardim animado",
     "gardenPlay": "Animar jardim",
     "gardenCredit": "Ink Garden · Serafim / 21st.dev",
-    "contactNote": "Uma conversa pode ser o começo de algo bom.",
+    "contactNote": "O que você tem em mente?",
     "contactSubject": "Sobre o que vamos conversar?",
     "contactTopics": [
       "Um novo projeto",
@@ -412,5 +489,20 @@
     "source": "Certificados no LinkedIn",
     "credential": "Credencial",
     "view": "Ver {{name}} no LinkedIn"
+  },
+  "studio": {
+    "first": "Lucas",
+    "last": "Zanetti",
+    "handle": "bappoz",
+    "art": "Meu estúdio em pixel art com vista para Brasília ao pôr do sol.",
+    "role": "Engenheiro de IA",
+    "bio": "Desenvolvo aplicações de IA na DBS Web e estudo Engenharia de Software na UnB.",
+    "on": "Som ligado",
+    "off": "Som desligado",
+    "noAudio": "Som indisponível",
+    "pet": "Fazer carinho no gato",
+    "heart": "♥",
+    "night": "Modo noturno!",
+    "lang": "Switch to English"
   }
 }

@@ -11,6 +11,7 @@ const items = [
   ["stack", "stack"],
   ["experience", "work"],
   ["activity", "activity"],
+  ["chess", "chess"],
   ["contact", "contact"],
 ];
 export default function Nav({ lab = false }: { lab?: boolean }) {
@@ -31,9 +32,9 @@ export default function Nav({ lab = false }: { lab?: boolean }) {
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 28 });
   const [dark, setDark] = useState(() => {
     try {
-      return localStorage.getItem("portfolio-theme") === "dark";
+      return localStorage.getItem("portfolio-theme") !== "light";
     } catch {
-      return false;
+      return true;
     }
   });
   const pt = i18n.language.startsWith("pt");
@@ -83,18 +84,18 @@ export default function Nav({ lab = false }: { lab?: boolean }) {
       />
       <header className="site-header">
         <a className="wordmark" href={asset("")} aria-label={t("ui.home")}>
-          <img
-            src={asset("brand/zanetti.webp")}
-            alt=""
-            width={38}
-            height={29}
-          />
-          Zanetti<span className="wordmark-dot">.</span>
+          <img src={asset("brand/cat.svg")} alt="" width={36} height={30} />
+          {t("studio.handle")}
         </a>
-        <a className="header-location" href={`${asset("")}#about`}>
-          {t("hero.location")}
-          <span>{t(lab ? "lab.label" : "design.portfolio")}</span>
-        </a>
+        {!lab && (
+          <nav className="quick-nav" aria-label={t("ui.navigation")}>
+            {["projects", "about", "experience", "chess"].map((id) => (
+              <a key={id} href={asset("") + "#" + id}>
+                {t("nav." + (id === "experience" ? "work" : id))}
+              </a>
+            ))}
+          </nav>
+        )}
         <div className="header-actions">
           {!lab && (
             <Tooltip text={t(dark ? "ui.light" : "ui.dark")}>
@@ -109,7 +110,7 @@ export default function Nav({ lab = false }: { lab?: boolean }) {
           )}
           <button
             className="language-button"
-            aria-label={pt ? "Switch to English" : "Mudar para português"}
+            aria-label={t("studio.lang")}
             onClick={() => i18n.changeLanguage(pt ? "en" : "pt")}
           >
             <span className={pt ? "selected" : ""}>PT</span>
@@ -189,11 +190,12 @@ export default function Nav({ lab = false }: { lab?: boolean }) {
         </motion.div>
         <button
           ref={closeButton}
+          aria-label={t("ui.close")}
           className="menu-button drawer-close"
           onClick={close}
           style={position}
         >
-          {t("ui.close")}
+          <span>{t("ui.close")}</span>
           <X size={20} />
         </button>
       </dialog>

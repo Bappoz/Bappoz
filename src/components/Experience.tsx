@@ -166,7 +166,7 @@ export default function Experience() {
           </AnimatePresence>
         </div>
       </div>
-      <div className="events-heading">
+      <div className="events-heading" id="events">
         <h3>{t("work.events_title")}</h3>
         <span>{t("design.eventsNote")}</span>
       </div>

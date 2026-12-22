@@ -6,8 +6,8 @@ export default function Footer() {
   return (
     <footer className="footer section-shell">
       <a className="wordmark" href={asset("")}>
-        <img src={asset("brand/zanetti.webp")} alt="" width={38} height={29} />
-        Zanetti<span className="wordmark-dot">.</span>
+        <img src={asset("brand/cat.svg")} alt="" width={38} height={29} />
+        {t("studio.handle")}
       </a>
       <span>© {new Date().getFullYear()} Lucas Andrade Zanetti</span>
       <a href="#" className="text-link">

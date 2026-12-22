@@ -1,7 +1,13 @@
-import InkGarden from "./InkGarden";
 import { Github, Linkedin, Youtube, Instagram } from "./icons/Brands";
 import { ArrowUpRight, Mail, Copy, Check, Code2 } from "lucide-react";
-import { useState } from "react";
+import {
+  useScroll,
+  useTransform,
+  useReducedMotion,
+  motion,
+} from "framer-motion";
+import { asset } from "../lib/utils";
+import { useState, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Reveal, SectionLabel } from "./Reveal";
 import { socials } from "../data/socials";
@@ -16,6 +22,13 @@ const icons = {
 };
 export default function Contact() {
   const { t } = useTranslation();
+  const lake = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: lake,
+    offset: ["start end", "end end"],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], ["-14%", "0%"]);
   const [topic, setTopic] = useState(0);
   const topics = t("design.contactTopics", { returnObjects: true }) as string[];
   const emailHref = `mailto:landradezanetti@gmail.com?subject=${encodeURIComponent(topics[topic])}`;
@@ -33,7 +46,6 @@ export default function Contact() {
   return (
     <section id="contact" className="contact section-space">
       <div className="section-shell contact-composition">
-        <InkGarden />
         <div className="contact-content">
           <SectionLabel number="06">{t("contact.label")}</SectionLabel>
           <div className="contact-heading">
@@ -52,7 +64,7 @@ export default function Contact() {
           </div>
           <div className="contact-letter">
             <span className="eyebrow">
-              {t("design.contactTo")} / Lucas Zanetti
+              {t("design.contactTo")} / {t("studio.first")} {t("studio.last")}
             </span>
             <p>{t("design.contactNote")}</p>
             <div
@@ -127,6 +139,16 @@ export default function Contact() {
           </div>
           <div className="contact-postscript">{t("design.contactFrom")}</div>
         </div>
+      </div>
+      <div ref={lake} className="lake">
+        <motion.img
+          src={asset("lake.webp")}
+          alt=""
+          width={2172}
+          height={724}
+          loading="lazy"
+          style={reduce ? {} : { y }}
+        />
       </div>
     </section>
   );
