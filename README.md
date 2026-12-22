@@ -49,5 +49,5 @@ I work on language models and workflow automation at **DBS Web**. At **UnB**, I 
 ### Behind the headphones
 
 <!-- listening:start -->
-<a href="https://open.spotify.com/user/bappoz"><img src="./public/listening.svg" width="100%" alt="Open my Spotify profile" /></a>
+<a href="https://spotify-now-playing-m4yj.onrender.com/redirect"><img src="https://spotify-now-playing-m4yj.onrender.com/api/orchestrator?theme=sound" width="100%" alt="Spotify · now playing or recent tracks" /></a>
 <!-- listening:end -->
