@@ -4,7 +4,8 @@ import {
   motion,
   useScroll,
   useReducedMotion,
-  useTransform,
+  AnimatePresence,
+  useMotionValueEvent,
 } from "framer-motion";
 import {
   ArrowDown,
@@ -97,110 +98,126 @@ function Sound() {
   );
 }
 
-export default function Hero() {
+import { Layers3, Rotate3d, ChevronDown } from "lucide-react";
+import Model from "../object/Model";
+export default function Hero({ lab = false }: { lab?: boolean }) {
   const { t } = useTranslation();
   const section = useRef<HTMLElement>(null);
-  const [pets, setPets] = useState(0);
-  const [night, setNight] = useState(false);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: section,
-    offset: ["start start", "end start"],
+    offset: ["start start", "end end"],
   });
-  const drift = useTransform(scrollYProgress, [0, 1], ["0%", "27%"]);
-  const rise = useTransform(scrollYProgress, [0, 0.7], ["0%", "-20%"]);
-  const fade = useTransform(scrollYProgress, [0, 0.53], [1, 0]);
-  const shade = useTransform(scrollYProgress, [0, 0.85], [0, 0.86]);
+  const [manual, setManual] = useState<number | null>(null);
+  const [index, setIndex] = useState(0);
+  const [secret, setSecret] = useState(false);
+  const active = manual ?? (reduce ? 0 : index);
+  const prefix = lab ? "optics" : "layers";
+  useMotionValueEvent(scrollYProgress, "change", (v) => {
+    if (!reduce) {
+      setManual(null);
+      setIndex(v > 0.7 ? 1 : v > 0.3 ? 0.5 : 0);
+    }
+  });
   useEffect(() => {
-    let input = "";
+    let sequence = "";
     function key(e: KeyboardEvent) {
       if (
-        e.target instanceof HTMLElement &&
-        (e.target.isContentEditable ||
-          e.target.closest("input,textarea,select"))
+        e.key.length !== 1 ||
+        e.ctrlKey ||
+        e.altKey ||
+        e.metaKey ||
+        (e.target instanceof HTMLElement &&
+          (e.target.isContentEditable ||
+            e.target.closest("input,select,textarea")))
       )
         return;
-      if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
-      input = (input + e.key.toLowerCase()).slice(-6);
-      if (input === "bappoz") setNight((value) => !value);
+      sequence = (sequence + e.key.toLowerCase()).slice(-6);
+      if (sequence === "bappoz") setSecret((x) => !x);
     }
-    window.addEventListener("keydown", key);
-    return () => window.removeEventListener("keydown", key);
+    addEventListener("keydown", key);
+    return () => removeEventListener("keydown", key);
   }, []);
+  const target = lab ? "#experiments" : "#projects";
   return (
     <section
-      id="home"
       ref={section}
-      className={"studio" + (night ? " midnight" : "")}
+      id="home"
+      className={"stage" + (secret ? " secret" : "")}
     >
-      <motion.div className="window" style={reduce ? {} : { y: drift }}>
-        <img
-          className="view"
-          src={asset("studio.webp")}
-          alt={t("studio.art")}
-          width={1774}
-          height={887}
-        />
-        <div className="sky" aria-hidden="true">
-          {Array.from({ length: 31 }, (_, i) => (
-            <i
-              key={i}
-              style={{
-                top: ((i * 17) % 39) + "%",
-                left: ((i * 37) % 97) + "%",
-                animationDelay: -i * 0.67 + "s",
-              }}
-            />
-          ))}
-          <div className="comet" />
+      <div className="pin">
+        <div className="scene section-shell">
+          <div className="copy">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                className={active ? "deep" : ""}
+                key={active}
+                initial={{ opacity: 0, y: reduce ? 0 : 22 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: reduce ? 0 : -16 }}
+                transition={{ duration: reduce ? 0 : 0.22 }}
+              >
+                <div className="byline">
+                  {lab ? (
+                    <span />
+                  ) : (
+                    <img
+                      src={asset("portraits/bappoz.webp")}
+                      width={34}
+                      height={34}
+                      alt=""
+                    />
+                  )}
+                  {t(lab ? "lab.label" : "orbit.byline")}
+                </div>
+                <h1>
+                  {t(prefix + "." + active * 2 + ".0")}
+                  <br />
+                  <em>{t(prefix + "." + active * 2 + ".1")}</em>
+                </h1>
+                <p>{t(prefix + "." + active * 2 + ".2")}</p>
+              </motion.div>
+            </AnimatePresence>
+            <div className="actions">
+              <a className="pill" href={target}>
+                {t(lab ? "lab.projects" : "hero.cta_projects")}
+                <ArrowDown size={17} />
+              </a>
+              <a href={lab ? asset("") : "#contact"}>
+                {t(lab ? "orbit.home" : "nav.contact")}{" "}
+                <ArrowUpRight size={17} />
+              </a>
+            </div>
+          </div>
+          <div className="product">
+            <Model lab={lab} progress={scrollYProgress} manual={manual} />
+            <div className="controls">
+              <button
+                className="split"
+                aria-pressed={active === 1}
+                onClick={() => setManual(active === 1 ? 0 : 1)}
+              >
+                <Layers3 size={17} />
+                {t(active === 1 ? "orbit.close" : "orbit.open")}
+              </button>
+              <span title={t("orbit.drag")}>
+                <Rotate3d size={18} />
+                {t("orbit.rotate")}
+              </span>
+            </div>
+          </div>
         </div>
-        <button
-          className="cat"
-          aria-label={t("studio.pet")}
-          onClick={() => {
-            setPets((p) => p + 1);
-            if (pets % 3 === 2) setNight((v) => !v);
-          }}
-        >
-          <span role="status">
-            {pets > 0 && (
-              <b key={pets}>{t(night ? "studio.night" : "studio.heart")}</b>
-            )}
+        <div className="footline section-shell">
+          <span>
+            <MapPin size={15} />
+            {t("hero.location")} <LocalTime />
           </span>
-        </button>
-      </motion.div>
-      <motion.div className="dimmer" style={{ opacity: reduce ? 0 : shade }} />
-      <motion.div
-        className="intro section-shell"
-        style={reduce ? {} : { y: rise, opacity: fade }}
-      >
-        <div className="occupation">
-          <i />
-          {t("studio.role")}
-        </div>
-        <h1>
-          {t("studio.first")} <br />
-          {t("studio.last")}
-          <span>.</span>
-        </h1>
-        <p>{t("studio.bio")}</p>
-        <div className="studio-actions">
-          <a href="#projects">
-            {t("hero.cta_projects")}
-            <ArrowDown size={17} />
+          <a href={target}>
+            <ChevronDown size={17} />
+            {t("hero.scroll")}
           </a>
-          <a href="#contact">
-            {t("nav.contact")}
-            <ArrowUpRight size={17} />
-          </a>
+          <Sound />
         </div>
-      </motion.div>
-      <div className="studio-base section-shell">
-        <span>
-          <MapPin size={16} />
-          {t("hero.location")} <LocalTime />
-        </span>
-        <Sound />
       </div>
     </section>
   );

@@ -1,46 +1,53 @@
-<a href="https://lucas-zanetti.is-a.dev/"><img src="./assets/studio.svg" width="100%" alt="Lucas Zanetti · AI Engineer at DBS Web · Brasília, Brazil" /></a>
+<a href="https://lucas-zanetti.is-a.dev/"><img src="./assets/studio.svg" width="100%" alt="Lucas Zanetti · AI Engineer at DBS Web · Software Engineering at the University of Brasília" /></a>
 
 <p align="center">
-  <strong><a href="https://lucas-zanetti.is-a.dev/">Portfolio</a>　·　<a href="https://lucas-zanetti.is-a.dev/lab/">Embedded lab</a>　·　<a href="https://www.linkedin.com/in/lucas-andrade-zanetti/">LinkedIn</a>　·　<a href="https://www.youtube.com/@bappoz">YouTube</a></strong>
+<a href="https://lucas-zanetti.is-a.dev/"><img alt="Portfolio" src="./assets/portfolio.svg" width="24%"></a>
+<a href="https://lucas-zanetti.is-a.dev/lab/"><img alt="Embedded lab" src="./assets/lab.svg" width="24%"></a>
+<a href="https://www.linkedin.com/in/lucas-andrade-zanetti/"><img alt="LinkedIn" src="./assets/linkedin.svg" width="24%"></a>
+<a href="https://www.youtube.com/@bappoz"><img alt="YouTube" src="./assets/youtube.svg" width="24%"></a>
 </p>
 
-I’m Lucas. I build AI features and automate workflows at **DBS Web** while studying **Software Engineering at the University of Brasília (UnB · FCTE)**. I like finding out what happens below the API, usually by writing it myself in Rust.
+I work on language models and workflow automation at **DBS Web**. At **UnB**, I study software engineering and help teach requirements engineering. After hours, you’ll find me tracing a compiler in Rust or trying to spot a forced mate before my clock runs out.
 
-### From my workbench
-
-- [**Nexo**](https://github.com/Hacktown-BSB/Nexo) turns a repository into a guided tour, complete with a podcast. Our team won an award at MLH Hacktown.
-- [**bpmn-flow**](https://github.com/Bappoz/bpmn-flow) runs BPMN diagrams in TypeScript, one token at a time.
-- [**Embedded lab**](https://lucas-zanetti.is-a.dev/lab/) follows my robots from simulations to telemetry.
+<p align="center">
+<a href="https://github.com/Hacktown-BSB/Nexo"><img src="./assets/work-0.svg" width="32%" alt="Nexo · Turn a codebase into a guided tour and a podcast. MLH award winner."></a>
+<a href="https://github.com/Bappoz/Farol"><img src="./assets/work-1.svg" width="32%" alt="Farol · A local-first job tracker and résumé builder."></a>
+<a href="https://github.com/Bappoz/perceptor"><img src="./assets/work-2.svg" width="32%" alt="Perceptor · Navigation, SLAM and sensor fusion with ROS 2."></a>
+</p>
 
 <details>
-<summary>Languages, tools and infrastructure</summary>
+<summary>Inside my engineering toolkit</summary>
 
-**Systems**　Rust · C · C++ · Linux<br>
-**AI & data**　Python · PyTorch · PostgreSQL · MongoDB<br>
-**Web**　TypeScript · React · Node.js · Java · Spring<br>
-**Infrastructure**　AWS · Docker · GitHub Actions
+| Area | What I reach for |
+| --- | --- |
+| Models and data | Python · PyTorch · PostgreSQL |
+| Systems and robotics | Rust · C++ · Linux · ROS 2 |
+| Web and infrastructure | TypeScript · React · Docker · AWS |
 
 </details>
 
-### One more game
+### From my chessboard
 
-<a href="https://lucas-zanetti.is-a.dev/#chess"><img src="https://raw.githubusercontent.com/Bappoz/chess_readme_status/main/assets/chess-studio-dusk.svg" width="100%" alt="My latest Chess.com position and rating trends. Open the interactive replay." /></a>
-
-[Replay my last game](https://lucas-zanetti.is-a.dev/#chess)　·　[Play me](https://www.chess.com/member/bappozl)　·　[Build your own card](https://github.com/Bappoz/chess_readme_status)
+<a href="https://lucas-zanetti.is-a.dev/#chess">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Bappoz/chess_readme_status/main/assets/chess-pocket-carbon.svg">
+<img src="https://raw.githubusercontent.com/Bappoz/chess_readme_status/main/assets/chess-pocket-frost.svg" width="100%" alt="My last Chess.com game. Select the board to replay it on my site.">
+</picture>
+</a>
 
 <details>
-<summary>Openings and recent results</summary>
+<summary>See my ratings and rapid form</summary>
 
-![Opening repertoire](https://raw.githubusercontent.com/Bappoz/chess_readme_status/main/assets/chess-openings-dusk.svg)
+![All-time win rates and ratings](https://raw.githubusercontent.com/Bappoz/chess_readme_status/main/assets/chess-rings-carbon.svg)
 
-![Recent games](https://raw.githubusercontent.com/Bappoz/chess_readme_status/main/assets/chess-gitlog-dusk.svg)
+![Last 30 rapid games](https://raw.githubusercontent.com/Bappoz/chess_readme_status/main/assets/chess-pulse-frost.svg)
 
 </details>
+
+[Replay the game](https://lucas-zanetti.is-a.dev/#chess)　·　[Challenge me](https://www.chess.com/member/bappozl)　·　[Get the cards](https://github.com/Bappoz/chess_readme_status)
 
 ### Behind the headphones
 
 <!-- listening:start -->
 <a href="https://open.spotify.com/user/bappoz"><img src="./public/listening.svg" width="100%" alt="Open my Spotify profile" /></a>
 <!-- listening:end -->
-
-[Spotify](https://open.spotify.com/user/bappoz)　·　[Widget source](https://github.com/Bappoz/spotify-now-playing)

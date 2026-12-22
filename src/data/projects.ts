@@ -2,6 +2,7 @@ export type Category = "systems" | "ai" | "web";
 
 export interface Project {
   name: string;
+  artwork?: string;
   descPt: string;
   descEn: string;
   tags: string[];
@@ -33,6 +34,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     name: "Nexo",
+    artwork: "projects/film-0.webp",
     visual: { src: "projects/nexo-logo.webp", kind: "nexo-logo" },
     descPt:
       "Plataforma de IA que transforma repositórios do GitHub em documentação interativa — análise automatizada, visualização de tech stack e podcasts explicando qualquer codebase. Premiado no MLH International Hacktown.",
@@ -47,6 +49,7 @@ export const projects: Project[] = [
   },
   {
     name: "Farol",
+    artwork: "projects/film-1.webp",
     visual: { src: "projects/farol-logo.png", kind: "farol-logo" },
     descPt:
       "Central de carreira local-first: coleta vagas remotas em seis portais, pontua cada uma contra o perfil do usuário, acompanha o pipeline de candidaturas, gera currículos direcionados em PDF e calcula o roadmap de estudos. Servidor em 127.0.0.1, dados em SQLite, nada sai da máquina.",
@@ -56,6 +59,20 @@ export const projects: Project[] = [
     category: "web",
     language: "Python",
     href: "https://github.com/Bappoz/Farol",
+    featured: true,
+  },
+  {
+    name: "Perceptor",
+    artwork: "projects/film-2.webp",
+    visual: { src: "projects/perceptor.png", kind: "figure" },
+    descPt:
+      "Plataforma de robótica móvel com ROS 2 para navegação autônoma, mapeamento SLAM e fusão de sensores.",
+    descEn:
+      "A ROS 2 mobile robotics platform for autonomous navigation, SLAM mapping and sensor fusion.",
+    tags: ["ROS 2", "Robótica", "Navegação autônoma"],
+    category: "systems",
+    language: "Python",
+    href: "https://github.com/Bappoz/perceptor",
     featured: true,
   },
   {
@@ -120,19 +137,6 @@ export const projects: Project[] = [
         href: "https://github.com/Jump-Start-2026-SAE-Grupo-Supra/BLOOM-knowledge-base",
       },
     ],
-    featured: true,
-  },
-  {
-    name: "Perceptor",
-    visual: { src: "projects/perceptor.png", kind: "figure" },
-    descPt:
-      "Plataforma de robótica móvel com ROS 2 para navegação autônoma, mapeamento SLAM e fusão de sensores.",
-    descEn:
-      "A ROS 2 mobile robotics platform for autonomous navigation, SLAM mapping and sensor fusion.",
-    tags: ["ROS 2", "Robótica", "Navegação autônoma"],
-    category: "systems",
-    language: "Python",
-    href: "https://github.com/Bappoz/perceptor",
     featured: true,
   },
   {

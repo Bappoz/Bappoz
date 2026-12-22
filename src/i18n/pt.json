@@ -18,7 +18,7 @@
     "tagline": "Do front ao back — sites fullstack, APIs e sistemas — com o mesmo rigor em engenharia de baixo nível (Rust, C, C++), dados e IA.",
     "cta_projects": "Ver projetos",
     "cta_contact": "Entrar em contato",
-    "scroll": "role para explorar",
+    "scroll": "Role para explorar",
     "available": "Disponível para novos projetos",
     "stats": [
       {
@@ -288,6 +288,9 @@
     "music": "Na vitrola",
     "track": "Abrir no Spotify",
     "modes": [
+      "Pocket",
+      "Rings",
+      "Pulse",
       "Estúdio",
       "Histórico",
       "Última partida",
@@ -336,7 +339,7 @@
     "menuNote": "Brasília, Brasil",
     "pageTitle": "Lucas Zanetti — Software & AI & Data Engineer",
     "metaDescription": "Desenvolvo aplicações de IA na DBS Web e estudo Engenharia de Software na UnB.",
-    "projectsTitle": "Projetos em destaque",
+    "projectsTitle": "Projetos.",
     "projectsIntro": "Escolha um projeto para ver como funciona, quem participou e o código.",
     "filterLabel": "Filtrar projetos",
     "selectProject": "Explorar {{name}}",
@@ -354,11 +357,11 @@
     "aboutTitle1": "IA no trabalho.",
     "aboutTitle2": "Rust por diversão.",
     "experienceLink": "Conheça minha trajetória",
-    "stackTitle": "Minha bancada",
+    "stackTitle": "Ferramentas.",
     "stackIntro": "Linguagens, infraestrutura e serviços que fazem parte do meu dia a dia.",
     "pauseLogos": "Pausar carrossel de tecnologias",
     "resumeLogos": "Continuar carrossel de tecnologias",
-    "experienceTitle": "Meu percurso",
+    "experienceTitle": "Experiência.",
     "experienceIntro": "Experiências profissionais, projetos em equipe e conversas fora do editor.",
     "eventsNote": "O código também conecta pessoas.",
     "videoTitle": "Nexo — apresentação no MLH Hacktown",
@@ -454,7 +457,7 @@
     ],
     "futureTitle": "O próximo horizonte.",
     "futureText": "Uma bancada em expansão. Novos estudos em robôs, drones e sistemas autônomos vão encontrar seu espaço aqui.",
-    "futureLabel": "Direções de pesquisa",
+    "futureLabel": "Pesquisa",
     "futureItems": [
       "Robótica móvel",
       "Simulação física",
@@ -485,7 +488,7 @@
   "certifications": {
     "viewPdf": "Ver certificado de {{name}} em PDF",
     "label": "Certificações & aprendizados",
-    "title": "Conhecimento que se renova.",
+    "title": "Certificações.",
     "source": "Certificados no LinkedIn",
     "credential": "Credencial",
     "view": "Ver {{name}} no LinkedIn"
@@ -504,5 +507,66 @@
     "heart": "♥",
     "night": "Modo noturno!",
     "lang": "Switch to English"
-  }
+  },
+  "orbit": {
+    "byline": "Engenheiro de IA na DBS Web",
+    "lab": "Laboratório",
+    "home": "Portfólio",
+    "open": "Separar camadas",
+    "close": "Montar",
+    "rotate": "Arraste para girar",
+    "drag": "Girar em 3D com as setas. Home para restaurar.",
+    "vision": "Visão computacional",
+    "move": "Mova o alvo ou use as setas",
+    "center": "Centralizar",
+    "xy": "X  {{x}}%   Y  {{y}}%",
+    "colors": [
+      "Coral",
+      "Azul",
+      "Verde"
+    ],
+    "experiments": "Experimentos",
+    "sim": "Simulação",
+    "concept": "Nesta demonstração conceitual, mova o alvo e observe como o marcador suaviza as mudanças bruscas de direção.",
+    "credit": "Alan Quirvan / Unsplash",
+    "camera": "Módulo de câmera com lente e sensor",
+    "chip": "Processador modular com minhas iniciais",
+    "ai": "IA",
+    "web": "Web",
+    "systems": "Sistemas"
+  },
+  "layers": [
+    [
+      "Lucas",
+      "Zanetti",
+      "Desenvolvo aplicações de IA e estudo Engenharia de Software na Universidade de Brasília."
+    ],
+    [
+      "IA aplicada",
+      "ao trabalho.",
+      "Na DBS Web, conecto modelos de linguagem a dados e APIs para automatizar tarefas das equipes."
+    ],
+    [
+      "Por dentro",
+      "do código.",
+      "De compiladores em Rust à robótica móvel, gosto de entender o que acontece entre o código e a máquina."
+    ]
+  ],
+  "optics": [
+    [
+      "Visão e",
+      "robótica.",
+      "Experimentos com percepção, controle e movimento. Da câmera de um robô ao combate em uma arena virtual."
+    ],
+    [
+      "Luz em",
+      "dados.",
+      "Uma câmera na Raspberry Pi captura a cena. O ColorTracker isola a cor e estima a posição do alvo."
+    ],
+    [
+      "Dados em",
+      "movimento.",
+      "Na arena de sumô, cada leitura dos sensores ajuda a decidir quando avançar, recuar ou mudar de direção."
+    ]
+  ]
 }

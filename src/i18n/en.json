@@ -18,7 +18,7 @@
     "tagline": "From front-end to back-end — fullstack websites, APIs and systems — with the same rigor in low-level engineering (Rust, C, C++), data and AI.",
     "cta_projects": "View projects",
     "cta_contact": "Get in touch",
-    "scroll": "scroll to explore",
+    "scroll": "Scroll to explore",
     "available": "Available for new projects",
     "stats": [
       {
@@ -288,6 +288,9 @@
     "music": "On the turntable",
     "track": "Open in Spotify",
     "modes": [
+      "Pocket",
+      "Rings",
+      "Pulse",
       "Studio",
       "Log",
       "Last game",
@@ -336,7 +339,7 @@
     "menuNote": "Brasília, Brazil",
     "pageTitle": "Lucas Zanetti — Software & AI & Data Engineer",
     "metaDescription": "I build AI applications at DBS Web and study Software Engineering at the University of Brasília.",
-    "projectsTitle": "Selected projects",
+    "projectsTitle": "Projects.",
     "projectsIntro": "Select a project to explore the implementation, contributors and code.",
     "filterLabel": "Filter projects",
     "selectProject": "Explore {{name}}",
@@ -354,11 +357,11 @@
     "aboutTitle1": "AI at work.",
     "aboutTitle2": "Rust for fun.",
     "experienceLink": "Explore my journey",
-    "stackTitle": "Developer toolkit",
+    "stackTitle": "Toolkit.",
     "stackIntro": "Languages, infrastructure and services that are part of my everyday work.",
     "pauseLogos": "Pause technology carousel",
     "resumeLogos": "Resume technology carousel",
-    "experienceTitle": "Experience",
+    "experienceTitle": "Experience.",
     "experienceIntro": "Professional experience, team projects and conversations beyond the editor.",
     "eventsNote": "Code connects people, too.",
     "videoTitle": "Nexo — MLH Hacktown presentation",
@@ -454,7 +457,7 @@
     ],
     "futureTitle": "The next horizon.",
     "futureText": "An expanding workbench. New studies in robots, drones and autonomous systems will find their place here.",
-    "futureLabel": "Research directions",
+    "futureLabel": "Research",
     "futureItems": [
       "Mobile robotics",
       "Physics simulation",
@@ -485,7 +488,7 @@
   "certifications": {
     "viewPdf": "View {{name}} certificate as PDF",
     "label": "Certifications & learning",
-    "title": "Always something new to learn.",
+    "title": "Certifications.",
     "source": "Certificates on LinkedIn",
     "credential": "Credential",
     "view": "View {{name}} on LinkedIn"
@@ -504,5 +507,66 @@
     "heart": "♥",
     "night": "Night mode!",
     "lang": "Mudar para português"
-  }
+  },
+  "orbit": {
+    "byline": "AI Engineer at DBS Web",
+    "lab": "Lab",
+    "home": "Portfolio",
+    "open": "Explode layers",
+    "close": "Assemble",
+    "rotate": "Drag to rotate",
+    "drag": "Rotate in 3D with arrow keys. Home resets the view.",
+    "vision": "Computer vision",
+    "move": "Move the target or use arrow keys",
+    "center": "Center",
+    "xy": "X  {{x}}%   Y  {{y}}%",
+    "colors": [
+      "Coral",
+      "Blue",
+      "Green"
+    ],
+    "experiments": "Experiments",
+    "sim": "Simulation",
+    "concept": "Move the target in this interactive illustration to see how the tracker smooths sudden changes in direction.",
+    "credit": "Alan Quirvan / Unsplash",
+    "camera": "Camera module with lens and sensor",
+    "chip": "Layered processor with my initials",
+    "ai": "AI",
+    "web": "Web",
+    "systems": "Systems"
+  },
+  "layers": [
+    [
+      "Lucas",
+      "Zanetti",
+      "I build AI applications and study Software Engineering at the University of Brasília."
+    ],
+    [
+      "AI in",
+      "practice.",
+      "At DBS Web I connect language models to data and APIs to automate everyday tasks for teams."
+    ],
+    [
+      "Under",
+      "the hood.",
+      "From Rust compilers to mobile robots, I like exploring what happens between code and hardware."
+    ]
+  ],
+  "optics": [
+    [
+      "Vision &",
+      "robotics.",
+      "Experiments in perception, control and motion, from a robot’s camera to a virtual sumo arena."
+    ],
+    [
+      "Light into",
+      "data.",
+      "A Raspberry Pi camera captures the scene. ColorTracker isolates a color and estimates the target’s position."
+    ],
+    [
+      "Data into",
+      "motion.",
+      "In the sumo ring, each sensor reading helps determine when to advance, back up or change direction."
+    ]
+  ]
 }

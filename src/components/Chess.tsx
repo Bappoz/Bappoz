@@ -199,8 +199,8 @@ function Replay({ game }: { game: Game }) {
 
 function Builder() {
   const { t } = useTranslation();
-  const [theme, setTheme] = useState("dusk");
-  const [card, setCard] = useState("studio");
+  const [theme, setTheme] = useState("frost");
+  const [card, setCard] = useState("pocket");
   const [status, setStatus] = useState("");
   const [failed, setFailed] = useState("");
   const url =
@@ -330,7 +330,7 @@ export default function Chess() {
           <img
             alt=""
             className={live ? "loaded" : ""}
-            src={music + "/api/orchestrator?theme=dusk"}
+            src={music + "/api/orchestrator?theme=sound"}
             loading="lazy"
             width="778"
             height="224"

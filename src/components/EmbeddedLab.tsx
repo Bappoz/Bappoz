@@ -1,248 +1,172 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import {
   motion,
-  useScroll,
-  useTransform,
+  useMotionValue,
+  useSpring,
   useReducedMotion,
 } from "framer-motion";
-import {
-  ArrowDownRight,
-  ArrowUpRight,
-  Cpu,
-  Crosshair,
-  Orbit,
-  Navigation,
-  LockKeyhole,
-} from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { ArrowUpRight, Scan, ArrowLeft, Move } from "lucide-react";
 import { asset } from "../lib/utils";
-import { Reveal } from "./Reveal";
-import { ModeLink } from "./PortfolioMode";
 import SimulationEvidence, { SimulationVideo } from "./SimulationDemo";
+import Hero from "./Hero";
+import { ExternalLink } from "./Ui";
+import { experiments } from "../data/experiments";
+
+function Tracker() {
+  const { t } = useTranslation();
+  const reduced = useReducedMotion();
+  const frame = useRef<HTMLDivElement>(null);
+  const x = useMotionValue(0),
+    y = useMotionValue(0);
+  const fx = useSpring(x, { stiffness: 105, damping: 18 }),
+    fy = useSpring(y, { stiffness: 105, damping: 18 });
+  const [color, setColor] = useState(0);
+  const [point, setPoint] = useState([50, 50]);
+  function move(px: number, py: number) {
+    const rect = frame.current!.getBoundingClientRect();
+    const a = Math.max(14, Math.min(86, px)),
+      b = Math.max(20, Math.min(76, py));
+    setPoint([Math.round(a), Math.round(b)]);
+    x.set((rect.width * (a - 50)) / 100);
+    y.set((rect.height * (b - 50)) / 100);
+  }
+  return (
+    <div>
+      <div
+        className="scope"
+        ref={frame}
+        tabIndex={0}
+        role="application"
+        aria-label={t("orbit.move")}
+        onKeyDown={(e) => {
+          if (e.key.startsWith("Arrow")) {
+            e.preventDefault();
+            move(
+              point[0] +
+                (e.key === "ArrowLeft" ? -4 : e.key === "ArrowRight" ? 4 : 0),
+              point[1] +
+                (e.key === "ArrowUp" ? -4 : e.key === "ArrowDown" ? 4 : 0),
+            );
+          }
+        }}
+        onPointerMove={(e) => {
+          if (!e.buttons) return;
+          const r = e.currentTarget.getBoundingClientRect();
+          move(
+            (100 * (e.clientX - r.left)) / r.width,
+            (100 * (e.clientY - r.top)) / r.height,
+          );
+        }}
+        onPointerDown={(e) => {
+          e.currentTarget.setPointerCapture(e.pointerId);
+          const r = e.currentTarget.getBoundingClientRect();
+          move(
+            (100 * (e.clientX - r.left)) / r.width,
+            (100 * (e.clientY - r.top)) / r.height,
+          );
+        }}
+      >
+        <output aria-live="off">
+          {t("orbit.xy", { x: point[0], y: point[1] })}
+        </output>
+        <motion.div
+          className="ball"
+          style={{ x, y, color: experiments.colors[color] }}
+        />
+        <motion.div
+          className="lock"
+          style={{ x: reduced ? x : fx, y: reduced ? y : fy }}
+        >
+          <Scan size={108} strokeWidth={0.66} />
+        </motion.div>
+        <span>
+          <Move size={16} />
+          {t("orbit.move")}
+        </span>
+      </div>
+      <div className="palette">
+        {experiments.colors.map((c, i) => (
+          <button
+            key={c}
+            style={{ background: c }}
+            aria-label={t("orbit.colors." + i)}
+            aria-pressed={i === color}
+            onClick={() => setColor(i)}
+          />
+        ))}
+        <button onClick={() => move(50, 50)}>{t("orbit.center")}</button>
+      </div>
+    </div>
+  );
+}
 export default function EmbeddedLab() {
   const { t } = useTranslation();
-  const hero = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
-  const experiments = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: hero,
-    offset: ["start start", "end start"],
-  });
-  const y = useTransform(scrollYProgress, [0, 1], [0, 85]);
-  const pipeline = t("lab.pipeline", { returnObjects: true }) as string[];
-  const future = t("lab.futureItems", { returnObjects: true }) as string[];
   return (
-    <main id="main" className="embedded-lab">
-      <section ref={hero} className="lab-hero section-shell">
-        <div className="lab-topline">
-          <span className="eyebrow">
-            <span className="signal-dot" />
-            {t("lab.eyebrow")}
-          </span>
-          <ModeLink lab />
+    <main id="main">
+      <Hero lab />
+      <section id="experiments" className="section-shell section-space bench">
+        <div>
+          <span className="eyebrow">{t("orbit.vision")}</span>
+          <h2>{experiments.tracker.name}</h2>
+          <p>{t("lab.colorDesc")}</p>
+          <p>{t("orbit.concept")}</p>
+          <ExternalLink href={experiments.tracker.href}>
+            {t("projects.view_code")}
+          </ExternalLink>
         </div>
-        <div className="lab-hero-content">
-          <Reveal className="lab-hero-copy">
-            <h1>
-              {t("lab.headline1")}
-              <br />
-              <span>{t("lab.headline2")}</span>
-            </h1>
-            <p>{t("lab.intro")}</p>
-            <a className="lab-button" href="#experiments">
-              {t("lab.projects")}
-              <ArrowDownRight size={22} />
-            </a>
-          </Reveal>
-          <motion.figure
-            className="lab-hero-visual"
-            style={reduce ? undefined : { y }}
-          >
-            <img
-              src={asset("lab/robot-arm.webp")}
-              width={1440}
-              height={961}
-              alt={t("lab.photoNote")}
-            />
-            <div className="lab-crosshair crosshair-one">
-              <Crosshair size={32} strokeWidth={1} />
-            </div>
-            <div className="lab-crosshair crosshair-two">
-              <span /> X / Y / Z
-            </div>
-            <figcaption>
-              <span>{t("lab.photoNote")}</span>
-              <a
-                href="https://www.pexels.com/photo/robot-on-a-black-background-8438865/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                {t("lab.photoCredit")}
-              </a>
-            </figcaption>
-          </motion.figure>
-        </div>
-        <div className="lab-pipeline">
-          {pipeline.map((label, i) => (
-            <div key={label}>
-              <span>0{i + 1}</span>
-              {label}
-              <ArrowUpRight size={17} />
-            </div>
-          ))}
-        </div>
+        <Tracker />
       </section>
-      <section
-        ref={experiments}
-        id="experiments"
-        className="lab-experiments section-shell section-space"
-      >
-        <span className="eyebrow">01 / {t("lab.index")}</span>
-        <div className="lab-section-title">
-          <Reveal as="h2">{t("lab.projectTitle")}</Reveal>
-          <p>{t("lab.projectIntro")}</p>
-        </div>
-        <Reveal className="lab-project">
-          <div className="lab-project-diagram raspberry-diagram">
-            <div className="vision-grid" aria-hidden="true" />
-            <a
-              className="raspberry-symbol"
-              href="https://www.raspberrypi.com/"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Raspberry Pi"
-            >
-              <img
-                src={asset("logos/raspberry-pi.webp")}
-                width={360}
-                height={361}
-                alt="Raspberry Pi"
-                loading="lazy"
-              />
-            </a>
-            <span className="raspberry-hardware">Raspberry Pi 3</span>
-            <span className="diagram-label">C++17 / HSV → ROI → PD</span>
-          </div>
-          <div className="lab-project-copy">
-            <span className="eyebrow">EXP. 001 / COMPUTER VISION</span>
-            <h3>ColorTracker</h3>
-            <p>{t("lab.colorDesc")}</p>
-            <div className="lab-tags">
-              <span>C++17</span>
-              <span>V4L2</span>
-              <span>Kalman</span>
-              <span>Raspberry Pi 3</span>
-            </div>
-            <small>{t("lab.colorNote")}</small>
-            <a
-              className="text-link"
-              href="https://github.com/Bappoz/ColorTracker"
-              target="_blank"
-              rel="noreferrer"
-            >
-              {t("projects.view_code")}
-              <ArrowUpRight size={18} />
-            </a>
-            <a
-              className="lab-author"
-              href="https://github.com/Bappoz"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <img
-                src={asset("portraits/bappoz.webp")}
-                alt=""
-                width={28}
-                height={28}
-              />
-              Lucas Zanetti
-            </a>
-          </div>
-        </Reveal>
-        <Reveal className="lab-project sumo-project">
-          <SimulationVideo />
-          <div className="lab-project-copy">
-            <span className="eyebrow">EXP. 002 / ROBOTICS SIMULATION</span>
-            <h3>robo-sumo-sim</h3>
+      <section id="simulation" className="section-shell section-space">
+        <div className="bench">
+          <div>
+            <span className="eyebrow">{t("orbit.sim")}</span>
+            <h2>{experiments.sumo.name}</h2>
             <p>{t("lab.sumoDesc")}</p>
-            <div className="lab-tags">
-              <span>Gazebo Harmonic</span>
-              <span>C++</span>
-              <span>ESP32</span>
-              <span>CAD</span>
-            </div>
-            <small>{t("lab.sumoNote")}</small>
-            <a
-              className="text-link"
-              href="https://github.com/Bappoz/robo-sumo-sim"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <LockKeyhole size={16} />
+            <ExternalLink href={experiments.sumo.href}>
               {t("lab.privateCode")}
-              <ArrowUpRight size={18} />
-            </a>
-            <a
-              className="lab-author"
-              href="https://github.com/Bappoz"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <img
-                src={asset("portraits/bappoz.webp")}
-                alt=""
-                width={28}
-                height={28}
-              />
-              Lucas Zanetti
-            </a>
+            </ExternalLink>
           </div>
-        </Reveal>
+          <SimulationVideo />
+        </div>
         <SimulationEvidence />
       </section>
-      <section id="horizon" className="lab-horizon section-shell">
+      <section id="horizon" className="section-shell horizon section-space">
         <div>
-          <span className="eyebrow">02 / {t("lab.futureLabel")}</span>
-          <Reveal as="h2">{t("lab.futureTitle")}</Reveal>
+          <span className="eyebrow">{t("lab.futureLabel")}</span>
+          <h2>{t("lab.futureTitle")}</h2>
           <p>{t("lab.futureText")}</p>
+          <div className="tag-list">
+            {[0, 1, 2].map((i) => (
+              <span key={i}>{t("lab.futureItems." + i)}</span>
+            ))}
+          </div>
         </div>
-        <div className="horizon-directions">
-          <figure className="drone-study">
-            <img
-              src={asset("lab/drone.webp")}
-              width={900}
-              height={546}
-              alt={t("lab.droneAlt")}
-              loading="lazy"
-            />
-            <figcaption>
-              <a
-                href="https://unsplash.com/photos/black-and-gray-drone-in-black-background-1P7FgPKauAA"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Alan Quirvan / Unsplash
-              </a>
-            </figcaption>
-          </figure>
-          {[Cpu, Orbit, Navigation].map((Icon, i) => (
-            <Reveal key={i} delay={i * 0.08}>
-              <Icon size={32} strokeWidth={1} />
-              <span>{future[i]}</span>
-              <ArrowUpRight size={18} />
-            </Reveal>
-          ))}
-        </div>
+        <figure>
+          <img
+            alt={t("lab.droneAlt")}
+            src={asset("lab/drone.webp")}
+            width={900}
+            height={546}
+            loading="lazy"
+          />
+          <figcaption>
+            <a href={experiments.credit}>{t("orbit.credit")}</a>
+          </figcaption>
+        </figure>
       </section>
-      <section id="lab-contact" className="lab-contact section-shell">
-        <span className="eyebrow">03 / {t("contact.label")}</span>
-        <Reveal as="h2">{t("lab.contactTitle")}</Reveal>
-        <p>{t("lab.contactText")}</p>
-        <a className="lab-button" href="mailto:landradezanetti@gmail.com">
-          {t("contact.email_cta")}
-          <ArrowUpRight size={22} />
-        </a>
-        <ModeLink lab />
+      <section className="section-shell section-space" id="lab-contact">
+        <h2>{t("lab.contactTitle")}</h2>
+        <div className="actions">
+          <a className="pill" href={experiments.mail}>
+            {t("contact.email_cta")}
+            <ArrowUpRight size={17} />
+          </a>
+          <a href={asset("")}>
+            <ArrowLeft size={17} />
+            {t("orbit.home")}
+          </a>
+        </div>
       </section>
     </main>
   );

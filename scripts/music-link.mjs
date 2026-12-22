@@ -2,7 +2,7 @@
 // Only switch between known URLs. No provider content is written to the repo.
 import { readFile, writeFile } from "node:fs/promises";
 const base = "https://spotify-now-playing-m4yj.onrender.com";
-const endpoint = base + "/api/orchestrator?theme=dusk";
+const endpoint = base + "/api/orchestrator?theme=sound";
 let available = false;
 try {
   const response = await fetch(endpoint, {
@@ -30,4 +30,4 @@ const next = current.replace(
 <!-- listening:end -->`,
 );
 if (next !== current) await writeFile("README.md", next);
-console.log(available ? "Dusk available" : "Using local sleeve");
+console.log(available ? "Sound available" : "Using local sleeve");

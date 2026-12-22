@@ -2,6 +2,8 @@ export const assets =
   "https://raw.githubusercontent.com/Bappoz/chess_readme_status/main/assets/";
 export const music = "https://spotify-now-playing-m4yj.onrender.com";
 export const themes = [
+  "frost",
+  "carbon",
   "dusk",
   "premium",
   "claude",
@@ -21,6 +23,9 @@ export const themes = [
   "github-light",
 ];
 export const layouts = [
+  "pocket",
+  "rings",
+  "pulse",
   "studio",
   "gitlog",
   "last-game",
