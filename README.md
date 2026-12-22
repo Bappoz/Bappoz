@@ -1,4 +1,4 @@
-<a href="https://lucas-zanetti.is-a.dev/"><img src="./assets/studio.svg" width="100%" alt="Lucas Zanetti · AI Engineer at DBS Web · Software Engineering at the University of Brasília" /></a>
+<a href="https://lucas-zanetti.is-a.dev/"><img src="./assets/studio.svg" width="100%" alt="Lucas Zanetti · AI Engineer at DBS Web · Brasília, Brazil" /></a>
 
 <p align="center">
 <a href="https://lucas-zanetti.is-a.dev/"><img alt="Portfolio" src="./assets/portfolio.svg" width="24%"></a>
