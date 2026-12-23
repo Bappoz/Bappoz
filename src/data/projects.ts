@@ -66,12 +66,12 @@ export const projects: Project[] = [
     artwork: "projects/film-2.webp",
     visual: { src: "projects/perceptor.png", kind: "figure" },
     descPt:
-      "Plataforma de robótica móvel com ROS 2 para navegação autônoma, mapeamento SLAM e fusão de sensores.",
+      "Biblioteca de visão computacional em Rust. Cada algoritmo é uma função pura sobre os pixels, fácil de testar e medir sozinha, e um pipeline ECS liga essas funções da câmera ao resultado.",
     descEn:
-      "A ROS 2 mobile robotics platform for autonomous navigation, SLAM mapping and sensor fusion.",
-    tags: ["ROS 2", "Robótica", "Navegação autônoma"],
+      "A computer vision library in Rust. Every algorithm is a pure function over pixels, easy to test and benchmark on its own, and an ECS pipeline connects them from camera to result.",
+    tags: ["Rust", "Computer Vision", "ECS"],
     category: "systems",
-    language: "Python",
+    language: "Rust",
     href: "https://github.com/Bappoz/perceptor",
     featured: true,
   },
@@ -79,9 +79,9 @@ export const projects: Project[] = [
     name: "bpmn-flow + ebb",
     visual: { src: "projects/bpmn-preview.webp", kind: "screenshot" },
     descPt:
-      "Ecossistema BPMN 2.0 nativo em TypeScript. O bpmn-flow fornece parser, validação, viewer e um motor determinístico por tokens; o ebb leva esse núcleo à orquestração durável, com journal reproduzível, replay e bifurcação de instâncias, persistência em SQLite, CLI, console web e workers externos com retries e incidentes.",
+      "Ecossistema BPMN 2.0 nativo em TypeScript. O bpmn-flow fornece parser, validação, viewer e um motor determinístico por tokens; o ebb leva esse núcleo à orquestração durável, com journal reproduzível, replay e bifurcação de instâncias, persistência em SQLite, CLI e console web. O ebb também executa agentes de IA a partir do diagrama, com limite de voltas e de gasto, e confere se uma sessão real seguiu o que foi desenhado.",
     descEn:
-      "A TypeScript-native BPMN 2.0 ecosystem. bpmn-flow provides the parser, validation, viewer and deterministic token engine; ebb takes that core into durable orchestration with a reproducible journal, instance replay and forking, SQLite persistence, a CLI, web console and external workers with retries and incidents.",
+      "A TypeScript-native BPMN 2.0 ecosystem. bpmn-flow provides the parser, validation, viewer and deterministic token engine; ebb takes that core into durable orchestration with a reproducible journal, instance replay and forking, SQLite persistence, a CLI and a web console. ebb also runs AI agents from the diagram, with run and cost limits, and checks whether a real session followed what was drawn.",
     tags: ["TypeScript", "BPMN 2.0", "Durable Execution"],
     category: "web",
     language: "TypeScript",
@@ -98,6 +98,11 @@ export const projects: Project[] = [
         labelEn: "ebb orchestrator",
         href: "https://github.com/Bappoz/ebb",
       },
+      {
+        labelPt: "Agentes no diagrama (demo)",
+        labelEn: "Agents on the diagram (demo)",
+        href: "https://bappoz.github.io/ebb/",
+      },
     ],
     featured: true,
   },
@@ -105,13 +110,14 @@ export const projects: Project[] = [
     name: "Crusty",
     visual: { src: "projects/crusty.png", kind: "brand-logo" },
     descPt:
-      "Compilador escrito em Rust, desenvolvido para a disciplina de Compiladores 1. Lexer, parser e análise semântica com foco em corretude.",
+      "Compilador de um subconjunto de C escrito em Rust, do texto ao assembly x86-64: lexer, parser, análise semântica, código intermediário e geração de código. Feito em grupo na disciplina de Compiladores 1.",
     descEn:
-      "A compiler written in Rust, built for the Compilers 1 course. Lexer, parser and semantic analysis with a focus on correctness.",
+      "A compiler for a subset of C written in Rust, from source text to x86-64 assembly: lexer, parser, semantic analysis, intermediate code and code generation. Built as a team for the Compilers 1 course.",
     tags: ["Rust", "Compiler"],
     category: "systems",
     language: "Rust",
     href: "https://github.com/Bappoz/Crusty",
+    live: "https://bappoz.github.io/Crusty/playground/",
     featured: true,
   },
   {
@@ -140,6 +146,19 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    name: "InflaTrack",
+    visual: { src: "projects/inflatrack.svg", kind: "brand-logo" },
+    descPt:
+      "Mostra ao pequeno lojista quanto a inflação do setor dele subiu, a previsão do próximo mês e o reajuste que preserva a margem. Junta fontes públicas como IBGE e Banco Central num pipeline de dados com previsão por XGBoost. Feito em grupo na disciplina de Banco de Dados 2.",
+    descEn:
+      "Tells small retailers how much inflation hit their sector, next month's forecast and the price change that protects their margin. It joins public sources such as IBGE and Brazil's Central Bank in a data pipeline with XGBoost forecasts. Built as a team for the Databases 2 course.",
+    tags: ["dbt", "DuckDB", "XGBoost", "Next.js"],
+    category: "ai",
+    language: "Python / TypeScript",
+    href: "https://github.com/Bappoz/inflatrack",
+    live: "https://inflatrack.vercel.app/",
+  },
+  {
     name: "Mercado Lerdo",
     visual: {
       src: "https://raw.githubusercontent.com/Bappoz/mercado-lerdo/main/docs/assets/logo.png",
@@ -151,7 +170,7 @@ export const projects: Project[] = [
       "A game for learning software engineering by operating a real system: investigate failures under load with metrics, logs and a terminal, then improve the code or infrastructure to resolve each scenario.",
     tags: ["Software Engineering", "Simulation", "Game"],
     category: "web",
-    language: "TypeScript",
+    language: "Go / TypeScript",
     href: "https://github.com/Bappoz/mercado-lerdo",
   },
   {
@@ -184,14 +203,29 @@ export const projects: Project[] = [
     name: "utxo-blockchain",
     coverTitle: "UTXO",
     descPt:
-      "Blockchain robusta e segura usando o modelo UTXO do Bitcoin, construída em Rust.",
+      "Um nó de blockchain em Rust com o modelo UTXO do Bitcoin: carteiras, mineração, rede entre computadores e reorganização quando duas cadeias disputam. No navegador dá para minerar, provocar um fork e ver qual cadeia vence.",
     descEn:
-      "A robust and secure blockchain using Bitcoin's UTXO model, built in Rust.",
-    tags: ["Rust", "Blockchain"],
+      "A blockchain node in Rust using Bitcoin's UTXO model: wallets, mining, a peer-to-peer network and reorganization when two chains compete. In the browser you can mine, trigger a fork and watch which chain wins.",
+    tags: ["Rust", "WebAssembly", "P2P"],
     category: "systems",
     language: "Rust",
     href: "https://github.com/Bappoz/utxo-blockchain",
+    live: "https://bappoz.github.io/utxo-blockchain/",
     featured: true,
+  },
+  {
+    name: "sumo-dojo",
+    coverTitle: "DOJO",
+    visual: { src: "media/dojo-340.webp", kind: "figure" },
+    descPt:
+      "Um robô de sumô que aprende a lutar no navegador. Física, rede neural e treino por evolução escritos em Rust, sem biblioteca de IA. O robô treinado sai em C, para levar a um ESP32.",
+    descEn:
+      "A sumo robot that learns to fight in the browser. Physics, neural network and evolutionary training written in Rust, with no AI library. The trained robot is exported as C, to take to an ESP32.",
+    tags: ["Rust", "WebAssembly", "Robotics", "Machine Learning"],
+    category: "ai",
+    language: "Rust",
+    href: "https://github.com/Bappoz/sumo-dojo",
+    live: "https://bappoz.github.io/sumo-dojo/",
   },
   {
     name: "Colibri",
@@ -203,7 +237,8 @@ export const projects: Project[] = [
     tags: ["Rust", "Graphics", "Engine"],
     category: "systems",
     language: "Rust",
-    href: "https://github.com/Bappoz/colibri",
+    href: "https://github.com/Bappoz/Colibri",
+    live: "https://bappoz.github.io/Colibri/",
   },
   {
     name: "image-compressor-quadtree",
@@ -219,44 +254,6 @@ export const projects: Project[] = [
     href: "https://github.com/Bappoz/image-compressor-quadtree",
   },
   {
-    name: "fundus-classification",
-    coverTitle: "Fundus",
-    descPt:
-      "Pipeline de Deep Learning para detecção automática de retinopatia hipertensiva em imagens de fundoscopia ocular.",
-    descEn:
-      "A Deep Learning pipeline for automatic detection of hypertensive retinopathy in ocular fundus images.",
-    tags: ["Python", "Deep Learning", "Medical"],
-    category: "ai",
-    language: "Python",
-    href: "https://github.com/Bappoz/fundus-classification",
-    featured: true,
-  },
-  {
-    name: "voxForge-3d-assistant",
-    coverTitle: "VoxForge",
-    descPt:
-      "Modelagem 3D de formas com visualização e assistente de voz por IA para criação de shapes.",
-    descEn:
-      "3D shape modeling with visualization and an AI voice assistant for creating shapes.",
-    tags: ["TypeScript", "3D", "AI Voice"],
-    category: "ai",
-    language: "TypeScript",
-    href: "https://github.com/Bappoz/voxForge-3d-assistant",
-  },
-  {
-    name: "My-Claude-Skills",
-    visual: { src: "logos/claude.svg", kind: "brand-logo" },
-    coverTitle: "Claude Skills",
-    descPt:
-      "Coleção curada de 71 skills para Claude Code em 8 tópicos (design systems, engenharia, orquestração de agentes, produto). Cada skill é uma pasta autossuficiente com SKILL.md, gatilhos de ativação, tokens concretos e fontes externas reais para o modelo consultar antes de gerar output.",
-    descEn:
-      "A curated collection of 71 Claude Code skills across 8 topics (design systems, engineering, agent orchestration, product). Each skill is a self-contained folder with a SKILL.md, activation triggers, concrete tokens and real external sources the model pulls from before producing output.",
-    tags: ["Claude Code", "AI Tooling", "Skills"],
-    category: "ai",
-    language: "Markdown",
-    href: "https://github.com/Bappoz/My-Claude-Skills",
-  },
-  {
     name: "chess_readme_status",
     visual: { src: "projects/chess.webp", kind: "cover" },
     coverTitle: "Chess Stats",
@@ -269,7 +266,6 @@ export const projects: Project[] = [
     language: "JavaScript",
     href: "https://github.com/Bappoz/chess_readme_status",
   },
-
   {
     name: "Glioma Segmentation and Graduation",
     visual: { src: "projects/glioma.webp", kind: "figure" },

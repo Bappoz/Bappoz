@@ -1,0 +1,95 @@
+.hero {
+  height: 100svh;
+  min-height: 460px;
+  position: sticky !important;
+  top: 0;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--blue);
+}
+.hero-fit {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  visibility: hidden;
+}
+.hero-fit[data-ready="true"] {
+  visibility: visible;
+}
+.hero h1 {
+  font: 900 300px/1 var(--display);
+  letter-spacing: -0.02em;
+  font-kerning: none;
+  white-space: nowrap;
+}
+.hero h1 span,
+.plate,
+.hero-label,
+.hero-floor {
+  position: absolute;
+}
+.hero .first {
+  color: var(--red);
+}
+.hero .first.over {
+  mix-blend-mode: multiply;
+}
+.hero .last {
+  z-index: 3;
+}
+.plate {
+  will-change: transform;
+}
+.plate.ink {
+  mix-blend-mode: multiply;
+}
+.plate img {
+  width: 100%;
+  height: auto;
+}
+.hero-floor {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--paper);
+  z-index: 2;
+}
+.hero-label {
+  translate: -50% 0;
+  text-align: center;
+  white-space: nowrap;
+  font-size: 16px;
+  line-height: 1.35;
+  z-index: 4;
+}
+.hero-label b {
+  display: block;
+  font-size: 19px;
+}
+.hero-bar {
+  position: absolute;
+  z-index: 5;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: 0;
+  height: var(--foot);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: clamp(15px, 1.4vw, 20px);
+  line-height: 1.25;
+}
+.hero-bar .btn {
+  white-space: nowrap;
+  font-size: 16px;
+}
+@media (max-width: 760px) {
+  .hero-label {
+    font-size: 0;
+  }
+  .hero-label b {
+    font-size: 15px;
+  }
+}

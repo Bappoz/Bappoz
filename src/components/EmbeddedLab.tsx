@@ -9,7 +9,8 @@ import { useTranslation } from "react-i18next";
 import { ArrowUpRight, Scan, ArrowLeft, Move } from "lucide-react";
 import { asset } from "../lib/utils";
 import SimulationEvidence, { SimulationVideo } from "./SimulationDemo";
-import Hero from "./Hero";
+import Dojo from "./Dojo";
+import Parade from "./Parade";
 import { ExternalLink } from "./Ui";
 import { experiments } from "../data/experiments";
 
@@ -103,24 +104,31 @@ function Tracker() {
 export default function EmbeddedLab() {
   const { t } = useTranslation();
   return (
-    <main id="main">
-      <Hero lab />
-      <section id="experiments" className="section-shell section-space bench">
+    <main id="main" className="lab">
+      <section className="lab-hero" data-nav-bg="#0c0c0d" data-nav-ink="#eef1f0">
+        <Parade />
+        <h1>
+          {t("optics.0.0")} {t("optics.0.1")}
+        </h1>
+        <p>{t("optics.0.2")}</p>
+      </section>
+      <section id="experiments" className="lab-part bench">
         <div>
-          <span className="eyebrow">{t("orbit.vision")}</span>
+          <span className="kicker">{t("orbit.vision")}</span>
           <h2>{experiments.tracker.name}</h2>
           <p>{t("lab.colorDesc")}</p>
           <p>{t("orbit.concept")}</p>
-          <ExternalLink href={experiments.tracker.href}>
-            {t("projects.view_code")}
-          </ExternalLink>
+          <p className="row-links">
+            <ExternalLink href={experiments.tracker.live}>{t("projects.view_live")}</ExternalLink>
+            <ExternalLink href={experiments.tracker.href}>{t("projects.view_code")}</ExternalLink>
+          </p>
         </div>
         <Tracker />
       </section>
-      <section id="simulation" className="section-shell section-space">
+      <section id="simulation" className="lab-part">
         <div className="bench">
           <div>
-            <span className="eyebrow">{t("orbit.sim")}</span>
+            <span className="kicker">{t("orbit.sim")}</span>
             <h2>{experiments.sumo.name}</h2>
             <p>{t("lab.sumoDesc")}</p>
             <ExternalLink href={experiments.sumo.href}>
@@ -131,34 +139,54 @@ export default function EmbeddedLab() {
         </div>
         <SimulationEvidence />
       </section>
-      <section id="horizon" className="section-shell horizon section-space">
+      <section id="robot" className="lab-part bench">
         <div>
-          <span className="eyebrow">{t("lab.futureLabel")}</span>
+          <span className="kicker">{t("lab.robotLabel")}</span>
+          <h2>{t("lab.robotTitle")}</h2>
+          <p>{t("lab.robotText")}</p>
+        </div>
+        <video
+          className="robot-video"
+          src={asset("media/sumo.mp4")}
+          poster={asset("media/sumo.webp")}
+          width={816}
+          height={464}
+          controls
+          muted
+          playsInline
+          preload="none"
+          aria-label={t("lab.robotVideo")}
+        />
+      </section>
+      <section id="dojo" className="lab-part bench">
+        <div>
+          <span className="kicker">{t("lab.dojoLabel")}</span>
+          <h2>{t("lab.dojoTitle")}</h2>
+          <p>{t("lab.dojoText")}</p>
+          <p>{t("lab.dojoTry")}</p>
+          <p className="row-links">
+            <ExternalLink href={experiments.dojo.live}>{t("lab.dojoOpen")}</ExternalLink>
+            <ExternalLink href={experiments.dojo.href}>{t("projects.view_code")}</ExternalLink>
+          </p>
+        </div>
+        <Dojo />
+      </section>
+      <section id="horizon" className="lab-part horizon">
+        <div>
+          <span className="kicker">{t("lab.futureLabel")}</span>
           <h2>{t("lab.futureTitle")}</h2>
           <p>{t("lab.futureText")}</p>
-          <div className="tag-list">
-            {[0, 1, 2].map((i) => (
-              <span key={i}>{t("lab.futureItems." + i)}</span>
-            ))}
-          </div>
         </div>
-        <figure>
-          <img
-            alt={t("lab.droneAlt")}
-            src={asset("lab/drone.webp")}
-            width={900}
-            height={546}
-            loading="lazy"
-          />
-          <figcaption>
-            <a href={experiments.credit}>{t("orbit.credit")}</a>
-          </figcaption>
-        </figure>
+        <ul>
+          {(t("lab.futureItems", { returnObjects: true }) as string[]).map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
       </section>
-      <section className="section-shell section-space" id="lab-contact">
+      <section className="lab-part" id="lab-contact">
         <h2>{t("lab.contactTitle")}</h2>
         <div className="actions">
-          <a className="pill" href={experiments.mail}>
+          <a className="btn" href={experiments.mail}>
             {t("contact.email_cta")}
             <ArrowUpRight size={17} />
           </a>

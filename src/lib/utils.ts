@@ -6,12 +6,13 @@ export const asset = (path: string) =>
 export async function fetchJson<T>(
   url: string,
   signal?: AbortSignal,
+  limit = 10000,
 ): Promise<T> {
   const controller = new AbortController();
   const cancel = () => controller.abort();
   signal?.addEventListener("abort", cancel, { once: true });
   if (signal?.aborted) controller.abort();
-  const timeout = window.setTimeout(cancel, 10000);
+  const timeout = window.setTimeout(cancel, limit);
   try {
     const response = await fetch(url, { signal: controller.signal });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);

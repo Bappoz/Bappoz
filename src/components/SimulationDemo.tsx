@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Expand, Play, X, ZoomIn, ZoomOut } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { asset } from "../lib/utils";
-import { GooeyLoader } from "./Ui";
 
 export function SimulationVideo() {
   const { t } = useTranslation();
@@ -66,7 +65,7 @@ export function SimulationVideo() {
         )}
         {buffering && (
           <div className="simulation-buffer">
-            <GooeyLoader label={t("lab.demoLoading")} />
+            <span role="status">{t("lab.demoLoading")}</span>
           </div>
         )}
       </div>
@@ -130,7 +129,7 @@ export default function SimulationEvidence() {
   return (
     <div className="simulation-evidence">
       <div className="simulation-evidence-heading">
-        <span className="eyebrow">{t("lab.demoEvidence")}</span>
+        <span className="kicker">{t("lab.demoEvidence")}</span>
         <p>{t("lab.demoEvidenceNote")}</p>
       </div>
       <div className="simulation-evidence-grid">
@@ -209,7 +208,7 @@ export default function SimulationEvidence() {
         <div className="simulation-dialog-foot">
           <p>{t(`lab.demoCaption_${selected.key}`)}</p>
           <a
-            className="text-link"
+            className="out"
             href={asset(selected.src)}
             target="_blank"
             rel="noreferrer"

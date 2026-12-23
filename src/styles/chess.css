@@ -1,0 +1,265 @@
+.chess {
+  z-index: 2;
+  background: var(--felt);
+  color: #f3e3bd;
+  padding: clamp(110px, 17vh, 190px) var(--pad) clamp(80px, 12vh, 140px);
+  overflow: clip;
+}
+/* o amarelo da seção anterior vira a primeira fileira do tabuleiro */
+.chess::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 6.25vw;
+  background: conic-gradient(var(--yellow) 25%, #0000 0 50%, var(--yellow) 0 75%, #0000 0) 0 0/12.5vw 12.5vw;
+}
+.chess h2 {
+  font: 900 clamp(50px, 9.4vw, 170px) / 0.88 var(--display);
+  font-stretch: 78%;
+  letter-spacing: -0.035em;
+  max-width: 7em;
+}
+.knight {
+  position: absolute;
+  right: 5%;
+  top: 9%;
+  width: clamp(130px, 23vw, 370px);
+  height: auto;
+  filter: drop-shadow(0 30px 24px #0007);
+}
+.playroom {
+  position: relative;
+  margin-top: clamp(30px, 6vh, 70px);
+  display: grid;
+  grid-template-columns: minmax(0, 560px) minmax(0, 480px);
+  gap: clamp(36px, 6vw, 110px);
+  align-items: end;
+}
+.match h3 {
+  font: 700 20px/1.3 var(--text);
+  margin-bottom: 12px;
+}
+.match h3 span {
+  font-weight: 400;
+}
+.board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  aspect-ratio: 1;
+  background: #ecd6a6;
+}
+.board > div {
+  position: relative;
+}
+.board .dark-square {
+  background: #a5673a;
+}
+.board .moved {
+  background: #ffcd00;
+}
+.board .target {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.board svg {
+  position: absolute;
+  inset: 8%;
+  width: 84%;
+  height: 84%;
+  fill: #fff8e8;
+  stroke: #2b1609;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+.board .black-piece {
+  fill: #20140d;
+  stroke: #20140d;
+}
+.board .target {
+  z-index: 1;
+}
+.board .target:focus-visible {
+  outline: 3px solid #1428aa;
+  outline-offset: -3px;
+}
+.scrub {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-top: 14px;
+}
+.scrub input {
+  flex: 1;
+  height: 44px;
+  accent-color: var(--yellow);
+}
+.scrub output {
+  min-width: 8ch;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.transport {
+  display: flex;
+}
+.transport button {
+  width: 50px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+}
+.transport button:first-child {
+  justify-items: start;
+}
+.transport button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.link,
+.side summary {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.side {
+  display: grid;
+  gap: 26px;
+}
+.side .out {
+  justify-self: start;
+}
+/* vitrola: o disco sai da capa da música escolhida */
+.turntable {
+  margin-top: clamp(70px, 12vh, 130px);
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(30px, 6vw, 110px);
+  align-items: center;
+}
+.record {
+  position: relative;
+  aspect-ratio: 1.42;
+}
+.record img {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: auto;
+}
+.record .cover {
+  left: 0;
+  aspect-ratio: 1;
+  object-fit: cover;
+  box-shadow: 0 16px 34px #0007;
+  animation: cover-in 0.45s var(--out);
+}
+@keyframes cover-in {
+  from {
+    opacity: 0;
+    transform: translateX(-26px);
+  }
+}
+.record .vinyl {
+  right: 0;
+}
+.vinyl[data-spin="true"] {
+  animation: spin 5s linear infinite;
+}
+@keyframes spin {
+  to {
+    rotate: 1turn;
+  }
+}
+.turntable h3 {
+  font: 750 clamp(27px, 2.9vw, 46px) / 1.02 var(--display);
+  letter-spacing: -0.03em;
+  margin-bottom: 16px;
+}
+.queue a:not(.out) {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 7px 10px 7px 7px;
+  text-decoration: none;
+  line-height: 1.25;
+}
+.queue li + li {
+  border-top: 1px solid #f3e3bd2e;
+}
+.queue a[data-on="true"] {
+  background: #f3e3bd;
+  color: #12382a;
+}
+.queue span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.queue strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.queue small {
+  font-size: 15px;
+}
+.queue .out {
+  margin-top: 12px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .record img {
+    animation: none !important;
+  }
+}
+.builder .options {
+  display: flex;
+  gap: 18px;
+  margin: 8px 0 14px;
+}
+.builder label {
+  flex: 1;
+  display: grid;
+  font-size: 15px;
+  gap: 4px;
+}
+.builder select,
+.builder > input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 10px;
+  border: 1px solid #f3e3bd80;
+  border-radius: 4px;
+  background: #0c281e;
+  color: inherit;
+}
+.sample img {
+  width: 100%;
+  height: auto;
+}
+.sample {
+  min-height: 160px;
+}
+@media (max-width: 900px) {
+  .turntable {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .playroom {
+    grid-template-columns: 1fr;
+  }
+  .knight {
+    right: 2%;
+    top: 6%;
+    width: 26vw;
+  }
+  .chess h2 {
+    max-width: 4.6em;
+    font-size: clamp(50px, 15vw, 130px);
+  }
+}

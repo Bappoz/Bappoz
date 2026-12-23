@@ -1,24 +1,25 @@
 import { useEffect } from "react";
 import { MotionConfig } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import LabPortal from "./components/PortfolioMode";
 import EmbeddedLab from "./components/EmbeddedLab";
 import Nav from "./components/Nav";
-import Hero from "./components/Hero";
-import Certifications from "./components/Certifications";
-import About from "./components/About";
-import Skills from "./components/Skills";
-import Experience from "./components/Experience";
-import Projects from "./components/Projects";
-import GitHubActivity from "./components/GitHubActivity";
-import Chess from "./components/Chess";
-import Contact from "./components/Contact";
 import Footer from "./components/Footer";
-import { ArrowLeft, MoveUpRight } from "lucide-react";
+import ScrollRail from "./components/ScrollRail";
+import Hero from "./sections/Hero";
+import Showcase from "./sections/Showcase";
+import Catalogue from "./sections/Catalogue";
+import Desk from "./sections/Desk";
+import Motion from "./sections/Motion";
+import Brasilia from "./sections/Brasilia";
+import Toolkit from "./sections/Toolkit";
+import Chess from "./sections/Chess";
+import Contact from "./sections/Contact";
+import { useLenis } from "./hooks/useLenis";
 import { asset } from "./lib/utils";
 
 export default function App() {
   const { t, i18n } = useTranslation();
+  useLenis();
   const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   const path = window.location.pathname.replace(/\/$/, "");
   const isHome = path === base || path === `${base}/index.html` || path === "";
@@ -56,40 +57,36 @@ export default function App() {
   }, [isHome, isLab]);
   return (
     <MotionConfig reducedMotion="user">
-      <a className="skip-link" href="#main">
+      <a className="skip" href="#main">
         {t("ui.skip")}
       </a>
-      <Nav lab={isLab} />
+      <Nav page={isHome ? "home" : isLab ? "lab" : "other"} />
       {isHome ? (
         <main id="main">
           <Hero />
-          <Projects />
-          <LabPortal />
-          <About />
-          <Certifications />
-          <Skills />
-          <Experience />
-          <GitHubActivity />
+          <Showcase />
+          <Catalogue />
+          <Desk />
+          <Motion />
+          <Brasilia />
+          <Toolkit />
           <Chess />
           <Contact />
         </main>
       ) : isLab ? (
         <EmbeddedLab />
       ) : (
-        <main id="main" className="not-found section-shell">
-          <div className="eyebrow">{t("notFound.label")}</div>
-          <div className="error-number" aria-hidden="true">
-            4<MoveUpRight strokeWidth={0.7} />4
-          </div>
+        <main id="main" className="lost" data-nav-bg="#eef1f0" data-nav-ink="#1428aa">
+          <b aria-hidden="true">404</b>
           <h1>{t("notFound.title")}</h1>
           <p>{t("notFound.description")}</p>
-          <a className="button button-primary" href={asset("")}>
-            <ArrowLeft size={18} />
+          <a className="btn" href={asset("")}>
             {t("notFound.back")}
           </a>
         </main>
       )}
       <Footer />
+      <ScrollRail />
     </MotionConfig>
   );
 }

@@ -1,0 +1,382 @@
+.brasilia {
+  z-index: 2;
+  background: linear-gradient(#0000 0 12vw, var(--earth) 0);
+  color: #fff4ea;
+}
+.strata {
+  position: relative;
+  z-index: 3;
+  display: block;
+  width: 100%;
+  height: clamp(130px, 15vw, 240px);
+  margin: max(-9vw, -130px) 0 -1px;
+}
+.view {
+  position: relative;
+  height: min(100svh, 78vw);
+  min-height: 560px;
+  overflow: clip;
+  background: #0b4a9b;
+}
+.view img {
+  position: absolute;
+  max-width: none;
+}
+.view-sky {
+  inset: -8% 0 auto;
+  width: 100%;
+  height: 116%;
+  object-fit: cover;
+}
+.view::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 45%;
+  background: linear-gradient(#062a63e0 40%, #062a6300);
+}
+.view h2,
+.view-arcade,
+.view-tree,
+.view-wall {
+  z-index: 1;
+}
+.view h2 {
+  position: absolute;
+  left: var(--pad);
+  top: 11%;
+  color: #fff;
+  font: 900 min(8.8vw, 15.5svh) / 0.9 var(--display);
+  font-stretch: 100%;
+  letter-spacing: -0.045em;
+}
+.view h2 span {
+  display: block;
+}
+.view-arcade {
+  left: -4%;
+  bottom: 0;
+  width: 108%;
+  height: auto;
+}
+.view-tree {
+  right: 3%;
+  bottom: -2%;
+  height: 64%;
+  width: auto;
+}
+.view-wall {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 100%;
+  background: url("/art/cobogo.webp") 0 0 / auto 50%;
+  filter: drop-shadow(18px 0 22px #0006);
+}
+.bio {
+  background: var(--earth);
+  padding: 0 var(--pad) clamp(40px, 8vh, 90px);
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(30px, 6vw, 110px);
+}
+.bio li {
+  min-height: 78svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #dfae95;
+  transition: color 0.5s;
+}
+.bio li[data-on="true"] {
+  color: #fff4ea;
+}
+.bio .lead {
+  font: 750 clamp(30px, 3.5vw, 58px) / 1.02 var(--display);
+  letter-spacing: -0.03em;
+  margin-bottom: 0.4em;
+  text-wrap: balance;
+}
+.bio li p {
+  max-width: 40ch;
+  font-size: clamp(17px, 1.35vw, 21px);
+}
+.bio li .lead {
+  max-width: none;
+  font-size: clamp(30px, 3.5vw, 58px);
+}
+.bio .bio-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 26px;
+  margin-top: 8px;
+}
+/* o mural fica preso ao lado das frases */
+.mural {
+  order: 1;
+  position: sticky;
+  top: calc((100svh - min(80svh, 43vw)) / 2);
+  align-self: start;
+  width: 100%;
+  max-width: 100svh;
+  aspect-ratio: 5 / 4;
+  justify-self: end;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 3px;
+  padding: 3px;
+  background: #d8cdb8;
+  box-shadow: 0 18px 40px #3d120566;
+}
+.mural > div {
+  perspective: 700px;
+}
+.mural > div > div {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.75s cubic-bezier(0.5, 0, 0.2, 1);
+  transition-delay: calc(var(--wave) * 55ms);
+}
+.mural i {
+  position: absolute;
+  inset: 0;
+  background: #efe9dc center / cover;
+  backface-visibility: hidden;
+  box-shadow:
+    inset 1px 1px 1px #ffffff80,
+    inset -1px -1px 2px #0000004d;
+}
+.mural i + i {
+  transform: rotateY(180deg);
+}
+.path,
+.events {
+  background: #e9e4db;
+  color: #3b1408;
+}
+.path {
+  padding: clamp(70px, 12vh, 130px) var(--pad) 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) 7fr;
+  gap: 30px;
+}
+.path h2 {
+  font: 900 clamp(44px, 7vw, 112px) / 0.9 var(--display);
+  font-stretch: 72%;
+  letter-spacing: -0.03em;
+  color: #b14e2c;
+  align-self: start;
+  position: sticky;
+  top: 90px;
+}
+.jobs {
+  border-top: 2px solid currentColor;
+}
+.jobs details {
+  border-bottom: 1px solid #3b140855;
+}
+.jobs summary {
+  list-style: none;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 150px 1fr 24px;
+  gap: 18px;
+  align-items: baseline;
+  padding: 20px 0;
+}
+.jobs summary::-webkit-details-marker {
+  display: none;
+}
+.when {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.who strong {
+  display: block;
+  font: 800 clamp(23px, 2.1vw, 32px) / 1.1 var(--display);
+  margin-bottom: 4px;
+}
+.jobs i {
+  width: 18px;
+  height: 18px;
+  align-self: center;
+  background:
+    linear-gradient(currentColor 0 0) center / 100% 2px no-repeat,
+    linear-gradient(currentColor 0 0) center / 2px 100% no-repeat;
+  transition: transform 0.3s var(--out);
+}
+.jobs [open] i {
+  transform: rotate(45deg);
+}
+.job-body {
+  padding: 0 40px 28px 168px;
+}
+.job-logo {
+  display: block;
+  width: 190px;
+  margin: 6px 0 20px;
+}
+.job-logo img {
+  width: 100%;
+  height: auto;
+}
+.job-body ul {
+  margin: 14px 0 6px;
+  display: grid;
+  gap: 10px;
+}
+.job-body li {
+  padding-left: 20px;
+  position: relative;
+}
+.job-body li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 9px;
+  height: 9px;
+  background: #b14e2c;
+  border-radius: 50% 50% 0 50%;
+}
+.events {
+  padding: 60px 0 clamp(80px, 13vh, 150px);
+}
+.events header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 var(--pad) 22px;
+}
+.events h3 {
+  font: 800 clamp(26px, 3vw, 46px) / 1 var(--display);
+}
+.events header div {
+  display: flex;
+  flex: none;
+}
+.events header button {
+  width: 48px;
+  height: 48px;
+  display: inline-grid;
+  place-items: center;
+}
+.events > ul {
+  display: flex;
+  gap: clamp(20px, 2.4vw, 40px);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding: 6px var(--pad) 24px;
+  scroll-padding-left: var(--pad);
+  scrollbar-color: #b14e2c transparent;
+}
+.events li {
+  flex: 0 0 min(80vw, 440px);
+  scroll-snap-align: start;
+}
+.events li:nth-child(3n + 1) {
+  flex-basis: min(84vw, 600px);
+}
+.events h4 {
+  font: 750 21px/1.2 var(--display);
+  margin: 2px 0 8px;
+}
+.events li > p {
+  max-width: 58ch;
+  font-size: 16px;
+}
+.shot {
+  position: relative;
+  margin-bottom: 14px;
+}
+.shot img {
+  width: 100%;
+  height: clamp(230px, 27vw, 380px);
+  object-fit: cover;
+}
+.shot button {
+  position: absolute;
+  bottom: 0;
+  min-height: 44px;
+  padding: 0 14px;
+  background: #e9e4db;
+  color: #3b1408;
+  font-weight: 650;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.shot-next {
+  right: 0;
+}
+.shot-play {
+  left: 0;
+}
+@media (max-width: 860px) {
+  .bio,
+  .path {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mural {
+    order: 0;
+    z-index: 2;
+    top: 0;
+    width: auto;
+    max-width: none;
+    justify-self: stretch;
+    margin: 0 calc(var(--pad) * -1);
+    max-height: 46svh;
+    box-shadow: none;
+  }
+  .bio li {
+    min-height: 56svh;
+  }
+  .path h2 {
+    position: static;
+  }
+  .jobs summary {
+    grid-template-columns: 1fr 22px;
+    gap: 2px 14px;
+  }
+  .jobs .when {
+    grid-column: 1;
+  }
+  .jobs .who {
+    grid-column: 1;
+  }
+  .jobs i {
+    grid-area: 1/2 / span 2;
+  }
+  .job-body {
+    padding: 0 0 26px;
+  }
+  .view {
+    height: 88svh;
+  }
+  .view h2 {
+    font-size: min(17.6vw, 19svh);
+    font-stretch: 74%;
+    top: 15%;
+  }
+  .view-tree {
+    height: 58%;
+    right: -14%;
+  }
+  .view-arcade {
+    width: 210%;
+    left: -10%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mural > div > div {
+    transition: none;
+  }
+}
+@media (max-height: 560px) {
+  .view-arcade {
+    width: 108%;
+    left: -4%;
+  }
+}

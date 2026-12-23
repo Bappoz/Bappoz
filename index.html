@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <link rel="icon" href="%BASE_URL%brand/lz.svg" type="image/svg+xml" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f5f5f7" />
+    <meta name="theme-color" content="#eef1f0" />
     <meta
       name="description"
       content="Lucas Andrade Zanetti — Software & AI & Data Engineer. Rust, low-level systems, AI and fullstack. UnB (FCTE)."
@@ -18,7 +18,22 @@
       content="Software & AI & Data Engineer. Rust, low-level systems, AI and fullstack."
     />
     <meta property="og:type" content="website" />
-    <link rel="preload" as="image" href="%BASE_URL%core.webp" />
+    <meta property="og:image" content="https://lucas-zanetti.is-a.dev/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="./node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2"
+    />
+    <!-- home:start -->
+    <link rel="preload" as="image" href="%BASE_URL%art/tinta-vermelha.webp" />
+    <link rel="preload" as="image" href="%BASE_URL%art/tinta-amarela.webp" />
+    <link rel="preload" as="image" href="%BASE_URL%art/tinta-azul.webp" />
+    <!-- home:end -->
     <title>Lucas Andrade Zanetti — Software & AI & Data Engineer</title>
     <link rel="apple-touch-icon" href="%BASE_URL%brand/favicon-180.png" />
     <script>
@@ -27,12 +42,6 @@
         const lab = "%BASE_URL%lab";
         document.documentElement.dataset.portfolio =
           path === lab || path === `${lab}/index.html` ? "lab" : "software";
-        try {
-          document.documentElement.dataset.theme =
-            localStorage.getItem("finish") === "dark"
-              ? "dark"
-              : "light";
-        } catch {}
       })();
     </script>
   </head>

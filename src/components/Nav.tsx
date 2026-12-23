@@ -1,130 +1,92 @@
-import { useRef, useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Menu, X, Moon, Sun, ArrowUpRight } from "lucide-react";
 import { asset } from "../lib/utils";
-export default function Nav({ lab = false }: { lab?: boolean }) {
+
+export default function Nav({ page }: { page: "home" | "lab" | "other" }) {
   const { t, i18n } = useTranslation();
+  const bar = useRef<HTMLElement>(null);
+  const sheet = useRef<HTMLDialogElement>(null);
+  const [state, setState] = useState({ hidden: false, solid: false });
   const pt = i18n.language.startsWith("pt");
-  const dialog = useRef<HTMLDialogElement>(null);
-  const [dark, setDark] = useState(
-    () => document.documentElement.dataset.theme === "dark",
-  );
-  const [current, setCurrent] = useState("");
-  const menu = lab
-    ? [
-        ["experiments", "orbit.experiments"],
-        ["simulation", "orbit.sim"],
-        ["horizon", "lab.futureLabel"],
-        ["lab-contact", "nav.contact"],
-      ]
-    : [
-        ["projects", "nav.projects"],
-        ["about", "nav.about"],
-        ["experience", "nav.work"],
-        ["chess", "nav.chess"],
-      ];
-  const more = lab
-    ? []
-    : [
-        ["stack", "nav.stack"],
-        ["activity", "nav.activity"],
-        ["contact", "nav.contact"],
-      ];
+  const home = page === "home" ? "" : asset("");
+  const links = [
+    [`${home}#projects`, t("nav.projects")],
+    [`${home}#desk`, t("nav.desk")],
+    [`${home}#motion`, t("nav.motion")],
+    [`${home}#experience`, t("nav.path")],
+    [`${home}#contact`, t("nav.contact")],
+    [asset("lab/"), t("orbit.lab")],
+  ];
+  // a barra pega as cores do trecho que está embaixo dela
   useEffect(() => {
-    const obs = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) if (e.isIntersecting) setCurrent(e.target.id);
-      },
-      { rootMargin: "-15% 0px -55%" },
-    );
-    document
-      .querySelectorAll("main section[id]")
-      .forEach((e) => obs.observe(e));
-    return () => obs.disconnect();
-  }, []);
-  function theme() {
-    const next = dark ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    setDark(!dark);
-    try {
-      localStorage.setItem("finish", next);
-    } catch {}
-  }
-  function link([id, label]: string[]) {
-    return (
-      <a
-        key={id}
-        aria-current={current === id ? "location" : undefined}
-        href={asset(lab ? "lab/" : "") + "#" + id}
-        onClick={() => dialog.current?.close()}
-      >
-        {t(label)}
-      </a>
-    );
-  }
-  const other = (
-    <a
-      className="other"
-      onClick={() => dialog.current?.close()}
-      href={asset(lab ? "" : "lab/")}
+    let last = window.scrollY,
+      raf = 0;
+    const paint = () => {
+      raf = 0;
+      const y = window.scrollY;
+      let under: HTMLElement | undefined;
+      for (const el of document.querySelectorAll<HTMLElement>("[data-nav-bg]")) {
+        const r = el.getBoundingClientRect();
+        if (r.top <= 34 && r.bottom > 34) under = el;
+      }
+      if (under) {
+        bar.current?.style.setProperty("--nav-bg", under.dataset.navBg!);
+        bar.current?.style.setProperty("--nav-ink", under.dataset.navInk!);
+      }
+      const down = y > last;
+      if (Math.abs(y - last) > 4 || y < 40)
+        setState((old) => {
+          const next = { hidden: down && y > 200, solid: y > 40 };
+          return old.hidden === next.hidden && old.solid === next.solid ? old : next;
+        });
+      last = y;
+    };
+    const ask = () => (raf ||= requestAnimationFrame(paint));
+    paint();
+    window.addEventListener("scroll", ask, { passive: true });
+    window.addEventListener("resize", ask);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", ask);
+      window.removeEventListener("resize", ask);
+    };
+  }, [page]);
+  const language = (
+    <button
+      lang={pt ? "en" : "pt-BR"}
+      aria-label={t("studio.lang")}
+      onClick={() => void i18n.changeLanguage(pt ? "en" : "pt")}
     >
-      {t(lab ? "orbit.home" : "orbit.lab")}
-      <ArrowUpRight size={15} />
-    </a>
+      {pt ? "EN" : "PT"}
+    </button>
   );
   return (
     <>
-      <header className="bar">
-        <a className="logo" href={asset("")} aria-label={t("ui.home")}>
-          <img src={asset("brand/lz.svg")} width="38" height="28" alt="" />
+      <header className="nav" ref={bar} data-hidden={state.hidden} data-solid={state.solid}>
+        <a className="brand" href={page === "home" ? "#main" : asset("")} aria-label={t("ui.home")}>
+          LZ
         </a>
-        <nav aria-label={t("ui.navigation")}>
-          {menu.map(link)}
-          {other}
-        </nav>
-        <div className="tools">
-          <button
-            onClick={() => i18n.changeLanguage(pt ? "en" : "pt")}
-            aria-label={t("studio.lang")}
-          >
-            {pt ? "EN" : "PT"}
-          </button>
-          {!lab && (
-            <button
-              onClick={theme}
-              aria-label={t(dark ? "ui.light" : "ui.dark")}
-            >
-              {dark ? <Sun size={17} /> : <Moon size={17} />}
-            </button>
-          )}
-          <button
-            className="menu"
-            onClick={() => dialog.current?.showModal()}
-            aria-label={t("ui.menu")}
-          >
-            <Menu size={20} />
-          </button>
-        </div>
+        {links.map(([href, label]) => (
+          <a key={href} href={href} aria-current={page === "lab" && href.endsWith("lab/") ? "page" : undefined}>
+            {label}
+          </a>
+        ))}
+        {language}
+        <button className="menu" aria-haspopup="dialog" onClick={() => sheet.current?.showModal()}>
+          {t("ui.menu")}
+        </button>
       </header>
-      <dialog
-        className="sheet"
-        ref={dialog}
-        aria-label={t("ui.navigation")}
-        onClick={(e) => {
-          if (e.target === dialog.current) dialog.current.close();
-        }}
-      >
-        <div>
-          <button
-            className="dismiss"
-            aria-label={t("ui.close")}
-            onClick={() => dialog.current?.close()}
-          >
-            <X />
-          </button>
-          {[...menu, ...more].map(link)}
-          {other}
+      <dialog className="sheet" ref={sheet} aria-label={t("ui.menu")}>
+        <div className="sheet-top">
+          <button onClick={() => sheet.current?.close()}>{t("ui.close")}</button>
         </div>
+        <nav>
+          {links.map(([href, label]) => (
+            <a key={href} href={href} onClick={() => sheet.current?.close()}>
+              {label}
+            </a>
+          ))}
+        </nav>
       </dialog>
     </>
   );

@@ -3,10 +3,16 @@ export const certificateSource =
   "https://www.linkedin.com/in/lucas-andrade-zanetti/details/certifications/";
 export const certifications = [
   {
+    name: "IBM Z Datathon 2026",
+    issuer: "IBM Z & LinuxONE Community",
+    logo: "ibm",
+    date: "2026-10",
+    href: "certificates/ibm-z-datathon-2026.pdf",
+  },
+  {
     name: "Finalista — SAE BRASIL Jump Start 2026",
     nameEn: "Finalist — SAE BRASIL Jump Start 2026",
     issuer: "SAE BRASIL",
-    logo: "sae",
     date: "2026-09",
     href: "certificates/jump-start-2026.pdf",
   },

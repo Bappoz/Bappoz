@@ -14,6 +14,6 @@ const home = await readFile(
 const lab = home
   .replaceAll("Software & AI & Data Engineer", "Embedded Systems Lab")
   .replaceAll("Software &amp; AI &amp; Data Engineer", "Embedded Systems Lab")
-  .replaceAll("core.webp", "optic.webp")
-  .replace('content="#f5f5f7"', 'content="#08090d"');
+  .replace(/<!-- home:start -->[\s\S]*?<!-- home:end -->\s*/, "")
+  .replace('content="#eef1f0"', 'content="#0c0c0d"');
 await writeFile(new URL("../dist/lab/index.html", import.meta.url), lab);

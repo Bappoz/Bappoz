@@ -28,7 +28,7 @@ export function useLenis() {
       const el = document.querySelector(id);
       if (el) {
         e.preventDefault();
-        lenis.scrollTo(el as HTMLElement, { offset: -70 });
+        lenis.scrollTo(el as HTMLElement, { offset: 0 });
       }
     };
     document.addEventListener("click", onClick);

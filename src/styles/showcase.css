@@ -1,0 +1,119 @@
+.showcase {
+  --strip: 12svh;
+  z-index: 1;
+  overflow: clip;
+}
+.mark {
+  display: block;
+  height: 0;
+}
+.poster {
+  position: sticky;
+  top: calc(var(--strip) * var(--i));
+  height: calc(100svh - var(--strip) * var(--i));
+  margin-bottom: 30svh;
+  padding: 0 var(--pad) clamp(22px, 4svh, 46px);
+  display: grid;
+  grid-template: 1fr auto / minmax(0, 1fr);
+}
+.poster:last-child {
+  margin-bottom: 0;
+}
+.poster h3 {
+  font: 400 1em/1 var(--poster);
+  font-size: min(
+    (100vw - 2 * var(--pad)) / var(--em),
+    (100svh - var(--strip) * var(--i) - 210px) * 0.86
+  );
+}
+.poster .word {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  transform-origin: 0 0;
+}
+.piece {
+  pointer-events: none;
+  position: relative;
+  display: inline-block;
+  max-width: none;
+  height: auto;
+  vertical-align: baseline;
+  margin: 0 0.02em 0 0.05em;
+  filter: drop-shadow(0 0.05em 0.05em #0003);
+}
+.letter {
+  position: absolute;
+  bottom: 0;
+}
+.after {
+  display: inline-block;
+}
+.piece-float {
+  position: absolute;
+  right: -0.5em;
+  margin: 0;
+}
+.poster-text {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) minmax(0, 3fr) auto;
+  gap: 16px clamp(24px, 4vw, 64px);
+  align-items: end;
+  padding-top: clamp(18px, 3svh, 34px);
+}
+.poster .kind {
+  align-self: start;
+  font-weight: 700;
+}
+.poster .desc {
+  max-width: 62ch;
+  font-size: clamp(16px, 1.28vw, 20px);
+  line-height: 1.45;
+}
+.poster-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.poster .btn {
+  white-space: nowrap;
+}
+.team {
+  display: flex;
+}
+.team li + li {
+  margin-left: -10px;
+}
+.team a {
+  display: block;
+  border-radius: 50%;
+}
+.team img {
+  border-radius: 50%;
+}
+@media (max-width: 900px) {
+  .poster-text {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .poster-links {
+    justify-content: space-between;
+  }
+  .poster h3 {
+    font-size: min((100vw - 2 * var(--pad)) / var(--em), 34svh);
+  }
+}
+/* tela baixa demais para o cartaz caber: vira página comum */
+@media (max-height: 599px), (max-width: 340px), (prefers-reduced-motion: reduce) {
+  .poster {
+    position: relative;
+    top: 0;
+    height: auto;
+    margin: 0;
+    gap: 5svh;
+    padding-top: 84px;
+    min-height: 60svh;
+  }
+}

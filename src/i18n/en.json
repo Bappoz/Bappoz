@@ -1,84 +1,73 @@
 {
   "nav": {
-    "about": "About",
-    "stack": "Stack",
-    "work": "Experience",
     "projects": "Projects",
-    "activity": "Activity",
     "contact": "Contact",
-    "resume": "Resume",
-    "chess": "Chess"
+    "motion": "Motion",
+    "path": "Journey",
+    "desk": "Orchestration"
   },
   "hero": {
-    "role": "Software & AI & Data Engineer",
-    "location": "Brasília, Brazil",
-    "headline_1": "I build products",
-    "headline_accent": "end to end",
-    "headline_2": "from front to the metal",
-    "tagline": "From front-end to back-end — fullstack websites, APIs and systems — with the same rigor in low-level engineering (Rust, C, C++), data and AI.",
-    "cta_projects": "View projects",
-    "cta_contact": "Get in touch",
-    "scroll": "Scroll to explore",
-    "available": "Available for new projects",
-    "stats": [
-      {
-        "v": "+40",
-        "l": "Public repositories"
-      },
-      {
-        "v": "08",
-        "l": "Languages"
-      },
-      {
-        "v": "6th",
-        "l": "Semester · Software Eng. UnB"
-      }
-    ],
-    "card_systems": "Low-level systems · Rust",
-    "card_ai": "AI · Fullstack · Data"
+    "at": "at DBS Web",
+    "split": "Separate the inks",
+    "join": "Join the inks",
+    "portrait": "Portrait of Lucas Zanetti printed in three inks: blue, red and yellow"
   },
   "about": {
-    "label": "About",
-    "title": "An engineer focused on correctness, performance and systems that matter.",
-    "p1": "I study Software Engineering at the University of Brasília’s Gama campus. At DBS Web, I work as an AI engineer integrating language models into web apps.",
-    "p2": "My team won an MLH award for Nexo, a tool for understanding large codebases. When I want to see how things work under the hood, I write compilers and graphics engines in Rust.",
-    "fact_focus": "Focus",
-    "fact_focus_v": "Low-level systems, AI & Fullstack",
-    "fact_lang": "Languages",
-    "fact_lang_v": "Portuguese, English (Cambridge), Spanish",
-    "fact_edu": "Education",
-    "fact_edu_v": "Software Engineering — UnB (FCTE)",
-    "fact_loc": "Based in",
-    "fact_loc_v": "Brasília, Brazil"
+    "view": "Yellow ipê tree in bloom in front of concrete arches and the Brasília sky",
+    "steps": {
+      "home": {
+        "lead": "I live in Brasília.",
+        "text": "I speak Portuguese, English with a Cambridge certificate, and Spanish.",
+        "alt": "Mural of blue, white and yellow tiles"
+      },
+      "unb": {
+        "lead": "I study Software Engineering at UnB.",
+        "text": "At the University of Brasília’s Gama campus. In the photo, the team behind the sumo robot we built for Integrator Project 2.",
+        "alt": "Four students on campus, one of them holding the sumo robot"
+      },
+      "dbs": {
+        "lead": "I’m an AI engineer at DBS Web.",
+        "text": "I develop the team’s management system and connect AI agents to everyday work.",
+        "alt": "DBS Web logo"
+      },
+      "mlh": {
+        "lead": "My team won an MLH award.",
+        "text": "It was for Nexo, a tool for understanding large codebases. The hackathon had 117 projects.",
+        "alt": "MLH card that reads Thank you for hacking with us"
+      },
+      "rust": {
+        "lead": "I write compilers and graphics engines in Rust.",
+        "text": "It’s how I find out what happens inside things.",
+        "alt": "A folded-metal hummingbird and a ceramic crab"
+      }
+    }
   },
   "stack": {
     "label": "Tech stack",
-    "title": "The tools I build with.",
     "languages": "Languages",
     "frameworks": "Frameworks & Libs",
     "tools": "Tools & Infra",
     "concepts": "Concepts"
   },
-  "rust": {
-    "note": "Rust is my favorite language — Ferris hangs around here."
-  },
   "work": {
-    "label": "Experience",
-    "title": "Where I put it all to work.",
-    "present": "Present",
     "jobs": [
       {
         "role": "AI Engineer",
         "company": "DBS Web",
         "period": "Current",
-        "intro": "I build AI features for web applications and automate tasks that teams handle every day.",
+        "intro": "DBS Web is an advertising, marketing and AI agency in Brasília that builds its own systems. I work inside those systems and on how the team uses AI.",
         "points": [
-          "I connect language models to APIs and application data.",
-          "I turn manual steps into workflows that teams can monitor and review."
+          "I develop the management system the team uses every day: tasks, boards, calendar, chat and support in one place.",
+          "I connect AI agents and tools such as GitHub to that work, so a task moves forward without anyone copying information around.",
+          "I also look after what nobody sees: security, permissions, monitoring and backups.",
+          "I create images and videos with AI for marketing and analyze data to support decisions."
         ],
+        "site": "https://www.dbsweb.com.br/",
+        "siteLabel": "Visit DBS Web",
+        "logo": "logos/dbsweb.svg",
         "tags": [
           "Applied AI",
-          "APIs",
+          "Internal systems",
           "Automation"
         ]
       },
@@ -155,6 +144,17 @@
     "events_title": "Talks & Events",
     "events": [
       {
+        "id": "sumo",
+        "role": "Sumo robot — Integrator Project 2",
+        "period": "2nd half of 2026",
+        "text": "As a team, we built a sumo robot. In the video, it finds the blocks in the arena and pushes them out.",
+        "images": [
+          "gallery/sumo-equipe.webp"
+        ],
+        "linkLabel": "Watch it in the arena",
+        "videoSrc": "media/sumo.mp4"
+      },
+      {
         "id": "campus",
         "role": "Speaker — Campus Party Brasília",
         "period": "Jul 2025",
@@ -178,7 +178,7 @@
         "period": "2026",
         "text": "A technical visit to Toyota during Jump Start 2026, with an immersion in the company's production system and practices.",
         "images": [
-          "gallery/01f48153-b303-439b-978f-77366b6c029d.jpeg",
+          "gallery/01f48153-b303-439b-978f-77366b6c029d.webp",
           "gallery/14d6476b-f9e4-4a4b-9e07-3adc1a178f18.jpeg",
           "gallery/930a4c90-5694-4f96-a218-3d820dd88560.jpeg"
         ]
@@ -188,7 +188,7 @@
         "role": "SAE Brazil — Jump Start 2026 · BLOOM project",
         "period": "2026",
         "text": "I took part in SAE Brazil's Jump Start 2026 with the BLOOM project, presented in a pitch. The project brings together a documented knowledge base and a functional prototype.",
-        "image": "gallery/07c505bc-eb7c-4509-9d26-f5ebde1ff90b.jpeg",
+        "image": "gallery/07c505bc-eb7c-4509-9d26-f5ebde1ff90b.webp",
         "alternateImage": "gallery/ea7e30bb-6b0b-4709-b6e1-60827389d7de.jpeg",
         "link": "https://youtu.be/giAece1IZz8",
         "linkLabel": "Watch the pitch",
@@ -221,53 +221,23 @@
         "linkLabel": "Watch the muted video",
         "videoSrc": "media/codigo-seguro-sem-audio.mp4"
       }
-    ],
-    "gallery_title": "Event gallery",
-    "gallery_hint": "Add photos to public/gallery/ and list them in src/data/gallery.ts"
+    ]
   },
   "projects": {
     "label": "Selected work",
-    "title": "Things I've built.",
-    "subtitle": "A selection prioritizing technical depth. Each card leads to the code — or the live product.",
-    "all_filter": "All",
-    "filter_systems": "Systems / Rust",
-    "filter_ai": "AI / ML",
-    "filter_web": "Web / Tools",
     "view_code": "View code",
-    "view_live": "View site",
-    "view_all": "See all repositories on GitHub",
-    "featured": "Featured"
+    "view_live": "View site"
   },
   "activity": {
-    "label": "GitHub activity",
-    "title": "Always building something.",
-    "subtitle": "Contributions from the last 12 months, updated in real time from the GitHub API.",
     "contributions": "contributions in the last year",
-    "loading": "Loading activity...",
-    "error": "Couldn't load activity right now.",
-    "less": "less",
-    "more": "more",
-    "repos": "Public repositories",
-    "followers": "Followers",
-    "stars": "Favorite language"
+    "error": "Couldn't load activity right now."
   },
   "contact": {
-    "label": "Contact",
-    "title": "Let's build something.",
     "subtitle": "Open to opportunities, collaborations and good technical conversations.",
-    "email_cta": "Send email",
-    "connect": "Connect with me"
-  },
-  "footer": {
-    "built": "Built with React, Rust at heart and Ferris as mascot.",
-    "rights": "All rights reserved."
+    "email_cta": "Send email"
   },
   "chess": {
-    "label": "Off the code",
     "title": "One more game?",
-    "targeting": "Targeting",
-    "rapid": "rapid",
-    "blitz": "blitz",
     "replay": "Latest game",
     "start": "Starting position",
     "back": "Previous move",
@@ -285,8 +255,7 @@
     "loading": "Loading game…",
     "board": "Board",
     "versus": "vs.",
-    "music": "On the turntable",
-    "track": "Open in Spotify",
+    "music": "On my turntable",
     "modes": [
       "Pocket",
       "Rings",
@@ -322,55 +291,26 @@
       "Q": "white queen",
       "K": "white king",
       "empty": "empty"
-    }
+    },
+    "now": "playing now",
+    "musicWait": "Fetching the latest songs…",
+    "musicOff": "The list did not answer just now. My Spotify profile is still open.",
+    "profile": "My Spotify profile"
   },
   "design": {
-    "portfolio": "Portfolio / 2026",
-    "hello": "Hi, I’m",
-    "headline1": "From idea to software.",
-    "headline2": "With intention.",
-    "intro": "I build products end to end. Bringing web, systems and data together with the curiosity to understand — and the care to build.",
-    "letsTalk": "Let’s talk",
-    "heroFootnote": "Fullstack in practice. Rust at heart.",
-    "profileBio": "Software engineering, good questions and a drive to go beneath the surface.",
-    "profileEducation": "Software Engineering · UnB",
-    "profileCaption": "The person behind the code.",
-    "focusLine": "Web · Systems · Data & AI",
-    "menuNote": "Brasília, Brazil",
     "pageTitle": "Lucas Zanetti — Software & AI & Data Engineer",
     "metaDescription": "I build AI applications at DBS Web and study Software Engineering at the University of Brasília.",
-    "projectsTitle": "Projects.",
-    "projectsIntro": "Select a project to explore the implementation, contributors and code.",
-    "filterLabel": "Filter projects",
-    "selectProject": "Explore {{name}}",
     "category_systems": "Systems & low-level",
     "category_ai": "Artificial intelligence",
     "category_web": "Web & tools",
     "builtWith": "Built by",
-    "moreContributors": "Show {{count}} more contributors",
-    "viewContributors": "View contributors",
     "allRepos": "All repositories",
-    "pagination": "Project pages",
-    "previous": "Previous page",
     "next": "Next page",
     "page": "Page {{number}}",
     "aboutTitle1": "AI at work.",
     "aboutTitle2": "Rust for fun.",
-    "experienceLink": "Explore my journey",
-    "stackTitle": "Toolkit.",
-    "stackIntro": "Languages, infrastructure and services that are part of my everyday work.",
-    "pauseLogos": "Pause technology carousel",
-    "resumeLogos": "Resume technology carousel",
     "experienceTitle": "Experience.",
-    "experienceIntro": "Professional experience, team projects and conversations beyond the editor.",
-    "eventsNote": "Code connects people, too.",
-    "videoTitle": "Nexo — MLH Hacktown presentation",
-    "videoLoading": "Loading presentation…",
-    "watchYoutube": "Open on YouTube",
-    "activityTitle": "A year on GitHub",
     "openGithub": "View GitHub profile",
-    "lastYear": "Last 12 months",
-    "githubSource": "Public data from GitHub",
     "chessLink": "My Chess.com profile",
     "contactTitle1": "Let’s",
     "contactTitle2": "talk.",
@@ -378,94 +318,45 @@
     "copied": "Email copied",
     "copyError": "Could not copy. Select the address above.",
     "backTop": "Back to top",
-    "chessStats": "View chess stats",
     "chessError": "Stats are currently unavailable.",
-    "chess_rapid": "Chess.com rapid statistics",
-    "chess_bullet": "Chess.com bullet statistics",
-    "nextPhoto": "View another Campus Party photo",
     "nextEventPhoto": "View another photo from {{event}}",
-    "moreProjects": "More projects to explore",
-    "pageOf": "Page {{page}} of {{pages}}",
-    "nextCollection": "Next projects",
-    "experienceChapter": "Chapters of my journey",
-    "experienceDetails": "Contributions",
     "experienceSource": "Explore the project",
-    "gardenPause": "Pause animated garden",
-    "gardenPlay": "Play animated garden",
-    "gardenCredit": "Ink Garden · Serafim / 21st.dev",
-    "contactNote": "What do you have in mind?",
     "contactSubject": "What shall we talk about?",
     "contactTopics": [
       "A new project",
       "An opportunity",
       "A good idea"
     ],
-    "contactTo": "To",
-    "contactFrom": "From Brasília, wherever the idea takes us.",
-    "profileMore": "About me",
-    "profileEmail": "Send email"
+    "contactTo": "To"
   },
   "ui": {
     "home": "Home",
-    "loading": "Loading…",
-    "light": "Use light theme",
-    "dark": "Use dark theme",
     "menu": "Menu",
     "close": "Close",
-    "navigation": "Explore",
     "skip": "Skip to content",
     "retry": "Try again"
   },
   "notFound": {
     "pageTitle": "404 — Lucas Zanetti",
-    "label": "Error 404 / Page not found",
     "title": "This path doesn’t exist yet.",
     "description": "The address may have changed. The projects are still here.",
     "back": "Back to home"
   },
   "lab": {
-    "label": "Embedded systems lab",
-    "switch": "Explore embedded systems",
-    "back": "Back to software & AI",
-    "portalTitle": "What happens when code starts moving?",
     "portalText": "Computer vision, robotics and simulation. Another side of what I build.",
-    "loading": "Entering the lab",
-    "returning": "Returning to the portfolio",
     "pageTitle": "Lucas Zanetti — Embedded Systems Lab",
-    "eyebrow": "Zanetti / Engineering beyond the screen",
-    "headline1": "Code. Matter.",
-    "headline2": "Motion.",
-    "intro": "From perception to action. Exploring the connection between software and the physical world — one sensor, one model and one experiment at a time.",
-    "projects": "Explore experiments",
-    "photoNote": "Robotics / visual study",
-    "photoCredit": "Pavel Danilyuk / Pexels",
-    "index": "Experiment log",
-    "projectTitle": "From signal to decision.",
-    "projectIntro": "Two projects exploring perception, control and behavior in hardware and simulation.",
     "colorDesc": "C++17 computer vision developed on Raspberry Pi 3 for small robots: color detection, dynamic ROI, Kalman filtering and PD control.",
-    "colorNote": "A Linux camera perception and tracking pipeline running on Raspberry Pi 3.",
     "sumoDesc": "Robot combat in Gazebo Harmonic with C++ emulated ESP32 firmware. CAD-derived physics, noisy sensors, a state machine and telemetry with a report for every match.",
-    "sumoNote": "Software simulation; the repository requires authorized access.",
     "privateCode": "Restricted repository",
-    "illustration": "Conceptual pipeline visualization",
-    "arena": "Simulation arena schematic",
-    "pipeline": [
-      "Capture",
-      "Perceive",
-      "Decide",
-      "Act"
-    ],
     "futureTitle": "The next horizon.",
-    "futureText": "An expanding workbench. New studies in robots, drones and autonomous systems will find their place here.",
+    "futureText": "The robot already learns inside the simulation. The next step is to load that brain onto the real one and see what it does in the arena.",
     "futureLabel": "Research",
     "futureItems": [
+      "From simulator to real robot",
       "Mobile robotics",
-      "Physics simulation",
-      "Drones & autonomy"
+      "Physics simulation"
     ],
     "contactTitle": "Let’s take an idea beyond the screen?",
-    "contactText": "From embedded systems to new possibilities for collaboration.",
-    "droneAlt": "Drone against a dark background — autonomous systems research direction",
     "demoVideo": "Simulation in action",
     "demoLoading": "Loading simulation…",
     "demoVideoError": "The video could not be played.",
@@ -483,38 +374,39 @@
     "demoFit": "Fit to screen",
     "demoOpenImage": "Open image",
     "demoImageRegion": "Enlarged image; scroll to explore",
-    "demoPlay": "Play simulation"
+    "demoPlay": "Play simulation",
+    "pause": "Pause",
+    "play": "Play",
+    "robotLabel": "In the arena",
+    "robotTitle": "The real robot.",
+    "robotText": "The simulation starts from the mechanical design of the robot we built as a team in Integrator Project 2. Here it looks for the blocks and pushes them out of the arena.",
+    "robotVideo": "Video of the sumo robot pushing blocks out of the arena",
+    "dojoLabel": "Learning",
+    "dojoTitle": "The robot that learned to fight.",
+    "dojoText": "Instead of reactions programmed one by one, this robot learns on its own: a small neural network reads the sensors, drives the motors and improves with each generation of matches. The physics, the network and the training are in Rust, with no AI library.",
+    "dojoTry": "The hunter is a hand-written opponent. Everything runs in the browser: train your own robot, fight it and download the result as C for an ESP32.",
+    "dojoOpen": "Train my own robot",
+    "dojoAge_0": "Untrained",
+    "dojoAge_340": "Generation 340",
+    "dojoScore": "Wins {{wins}} of 1000 matches against the hunter",
+    "dojoVideo_0": "Simulated match: the green robot, untrained, is pushed out of the arena",
+    "dojoVideo_340": "Simulated match: the green robot, trained, pushes its opponent out of the arena"
   },
   "certifications": {
     "viewPdf": "View {{name}} certificate as PDF",
-    "label": "Certifications & learning",
-    "title": "Certifications.",
+    "label": "Certificates",
     "source": "Certificates on LinkedIn",
-    "credential": "Credential",
     "view": "View {{name}} on LinkedIn"
   },
   "studio": {
     "first": "Lucas",
     "last": "Zanetti",
-    "handle": "bappoz",
-    "art": "My pixel art studio overlooking Brasília at sunset.",
     "role": "AI Engineer",
-    "bio": "I build AI applications at DBS Web and study Software Engineering at the University of Brasília.",
-    "on": "Sound on",
-    "off": "Sound off",
-    "noAudio": "Audio unavailable",
-    "pet": "Pet the cat",
-    "heart": "♥",
-    "night": "Night mode!",
     "lang": "Mudar para português"
   },
   "orbit": {
-    "byline": "AI Engineer at DBS Web",
     "lab": "Lab",
     "home": "Portfolio",
-    "open": "Explode layers",
-    "close": "Assemble",
-    "rotate": "Drag to rotate",
     "drag": "Rotate in 3D with arrow keys. Home resets the view.",
     "vision": "Computer vision",
     "move": "Move the target or use arrow keys",
@@ -525,10 +417,8 @@
       "Blue",
       "Green"
     ],
-    "experiments": "Experiments",
     "sim": "Simulation",
     "concept": "Move the target in this interactive illustration to see how the tracker smooths sudden changes in direction.",
-    "credit": "Alan Quirvan / Unsplash",
     "camera": "Camera module with lens and sensor",
     "chip": "Layered processor with my initials",
     "ai": "AI",
@@ -568,5 +458,148 @@
       "motion.",
       "In the sumo ring, each sensor reading helps determine when to advance, back up or change direction."
     ]
-  ]
+  ],
+  "catalogue": {
+    "title": "More projects",
+    "lab": "Robotics lab"
+  },
+  "events": {
+    "previous": "Previous events",
+    "next": "Next events"
+  },
+  "motion": {
+    "title": "I also make videos with code.",
+    "intro": "Character, outfit, set and caption are separate layers. This is Cavuca, the mole who opens objects up to show how they work. Here, you do the opening.",
+    "split": "Separate layers",
+    "join": "Assemble the frame",
+    "outfit": "Change the outfit",
+    "alt": "Video frame of Cavuca, a waving low poly mole, opened into seven layers",
+    "caption": "Shall we look inside?",
+    "layers": {
+      "scene": "set",
+      "props": "props",
+      "body": "body",
+      "outfit": "outfit",
+      "glasses": "glasses",
+      "hat": "hat",
+      "caption": "caption"
+    },
+    "outfits": {
+      "mineiro": "miner",
+      "fazendeiro": "farmer",
+      "cientista": "scientist",
+      "detetive": "detective",
+      "cozinheiro": "cook",
+      "astronauta": "astronaut",
+      "explorador": "explorer",
+      "natal": "Christmas"
+    },
+    "clipsTitle": "Clips in motion",
+    "watch": "Watch the clip",
+    "full": "Watch in full on YouTube",
+    "clips": {
+      "cavuca": {
+        "title": "The sunflower’s turn",
+        "text": "Cavuca explains vectors and the golden ratio. A low poly 3D scene in three.js."
+      },
+      "gps": {
+        "title": "How GPS finds you",
+        "text": "Satellites, spheres and clocks in 3D, drawn with WebGL."
+      }
+    }
+  },
+  "desk": {
+    "title": "I run a team of AI agents.",
+    "intro": "Aegis is the orchestration I built to do it. It takes a request, picks the right model, splits the work, tests it, calls an AI from another company to review it and keeps what it learned.",
+    "pick": "Pick a request",
+    "touches": "Touches login or data",
+    "production": "Goes to production",
+    "in": "Request",
+    "work": "Who does it",
+    "review": "Who checks it",
+    "memory": "Memory",
+    "proofs": "Proofs",
+    "path": "Steps of the request",
+    "screen": "Agent terminals",
+    "requests": {
+      "page": "Create a page",
+      "bug": "Fix a failure",
+      "video": "Make a short video",
+      "typo": "Fix a typo"
+    },
+    "panes": {
+      "lead": "coordinates",
+      "maker": "own copy"
+    },
+    "readonly": "read only",
+    "idle": "waiting for its turn",
+    "steps": {
+      "route": {
+        "label": "Route",
+        "low": "A simple, low-risk request. Aegis picks the smallest model that can handle it and skips the team.",
+        "text": "Before spending on AI, Aegis measures the risk and sets who does it, with which model, and who reviews it.",
+        "high": "Login, data or production raise the risk on their own. The proofs and the reviewer get stronger with it."
+      },
+      "build": {
+        "label": "Isolate",
+        "text": "The agent works in its own copy of the code and may only touch the files it was given.",
+        "parallel": "Each agent works in its own copy of the code, on the files it was given. Both move at once without conflicts.",
+        "contract": "The images come first and get checked. Only then does the edit start, with approved pieces.",
+        "test": "The project memory hands over only the useful notes. The agent writes a test that reproduces the failure, then fixes it."
+      },
+      "prove": {
+        "label": "Prove",
+        "text": "Programs check the build, the tests and the screen. If anything fails, the work goes back to its author.",
+        "film": "The video is rendered and its key frames are checked one by one. If anything fails, it goes back to its author."
+      },
+      "review": {
+        "label": "Review",
+        "text": "An AI from another company reads the change and cannot edit it. Different models fail in different places.",
+        "strict": "An AI from another company looks for what the tests missed. If it and the author disagree, a third one decides.",
+        "skip": "Low risk and a green proof do not pay for a review. Another AI here would be waste."
+      },
+      "learn": {
+        "label": "Learn",
+        "text": "The lesson becomes a candidate for the project memory, and the result joins the measurements I use to tune the next routes."
+      }
+    },
+    "checks": [
+      "Builds",
+      "Tests",
+      "Seen on screen"
+    ],
+    "refuse": "What if the author reviews it?",
+    "refused": "Aegis refuses. Whoever wrote the work never approves their own work.",
+    "again": "Connect again",
+    "tape": {
+      "title": "A real day, punched on tape",
+      "text": "Wednesday, December 16, 2026. Each hole is an agent at work; the taller the stack, the more agents at the same time. Drag the bar.",
+      "month": "In 30 days there were {{sessions}} sessions and {{hours}} hours of agent work. Of {{gates}} automatic proofs, {{failed}} failed.",
+      "now_zero": "{{clock}}, no agents working",
+      "now_one": "{{clock}}, 1 agent working",
+      "now_other": "{{clock}}, {{count}} agents working",
+      "label": "Time of day"
+    },
+    "tools": "I use Claude Code, Codex and Antigravity inside Orca, with MCP servers, memory in Obsidian and Playwright to check the screen. When I change a rule, I repeat the same tasks three times and only count the ones that pass every time.",
+    "private": "The code is private. The requests above are examples; the routes, roles, models and tape come from the real system.",
+    "families": {
+      "claude": "Claude",
+      "codex": "Codex",
+      "gemini": "Gemini"
+    },
+    "roles": {
+      "software": "Software",
+      "web": "Web",
+      "design": "Design",
+      "image": "Image",
+      "motion": "Motion",
+      "video": "Video",
+      "ai": "AI",
+      "data": "Data",
+      "infra": "Infra",
+      "security": "Security",
+      "research": "Research",
+      "quick": "Quick"
+    }
+  }
 }
