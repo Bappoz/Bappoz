@@ -12,9 +12,10 @@ import {
 } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { Play, X } from "lucide-react";
-import { clips, outfits, type Outfit } from "../data/motion";
+import { outfits, series, type Clip, type Outfit } from "../data/motion";
 import { ExternalLink } from "../components/Ui";
 import { asset } from "../lib/utils";
+import Prairie from "./Prairie";
 
 const src = (name: string) => asset(`motion/cavuca/${name}.webp`);
 
@@ -125,6 +126,7 @@ export default function Motion() {
         </div>
       </div>
       <Clips />
+      <Prairie />
     </section>
   );
 }
@@ -163,41 +165,47 @@ const Sprite = ({ name }: { name: string }) => (
 function Clips() {
   const { t } = useTranslation();
   const dialog = useRef<HTMLDialogElement>(null);
-  const [clip, setClip] = useState<(typeof clips)[number] | null>(null);
+  const [clip, setClip] = useState<Clip | null>(null);
   return (
     <div className="clips" data-nav-bg="#1d1024" data-nav-ink="#ffd23f">
       <h3>{t("motion.clipsTitle")}</h3>
-      <ul>
-        {clips.map((item) => (
-          <li key={item.id}>
-            <button
-              onClick={() => {
-                setClip(item);
-                dialog.current?.showModal();
-              }}
-              aria-label={`${t("motion.watch")}: ${t(`motion.clips.${item.id}.title`)}`}
-            >
-              <img
-                src={asset(`motion/clipe-${item.id}.webp`)}
-                width={432}
-                height={768}
-                alt=""
-                loading="lazy"
-              />
-              <Play fill="currentColor" size={26} aria-hidden="true" />
-            </button>
-            <div>
-              <h4>{t(`motion.clips.${item.id}.title`)}</h4>
-              <p>{t(`motion.clips.${item.id}.text`)}</p>
-              {item.href && (
-                <ExternalLink href={item.href} className="out">
-                  {t("motion.full")}
-                </ExternalLink>
-              )}
-            </div>
-          </li>
+      <div className="series">
+        {series.map(({ id, channel, clips }) => (
+          <section key={id} data-series={id} aria-labelledby={`series-${id}`}>
+            <header>
+              <h4 id={`series-${id}`}>{t(`motion.series.${id}.name`)}</h4>
+              <p>{t(`motion.series.${id}.text`)}</p>
+              <ExternalLink href={channel} className="out">
+                {t("motion.channel")}
+              </ExternalLink>
+            </header>
+            <ul>
+              {clips.map((item) => (
+                <li key={item.id}>
+                  <button
+                    onClick={() => {
+                      setClip(item);
+                      dialog.current?.showModal();
+                    }}
+                    aria-label={`${t("motion.watch")}: ${t(`motion.clips.${item.id}.title`)}`}
+                  >
+                    <img
+                      src={asset(`motion/clipe-${item.id}.webp`)}
+                      width={432}
+                      height={768}
+                      alt=""
+                      loading="lazy"
+                    />
+                    <Play fill="currentColor" size={26} aria-hidden="true" />
+                  </button>
+                  <h5>{t(`motion.clips.${item.id}.title`)}</h5>
+                  <p>{t(`motion.clips.${item.id}.text`)}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
         ))}
-      </ul>
+      </div>
       <dialog
         ref={dialog}
         className="cinema tall"
@@ -223,6 +231,13 @@ function Clips() {
             loop
             playsInline
           />
+        )}
+        {clip && (
+          <footer>
+            <ExternalLink href={`https://youtube.com/shorts/${clip.short}`} className="out">
+              {t("motion.full")}
+            </ExternalLink>
+          </footer>
         )}
       </dialog>
     </div>

@@ -85,7 +85,7 @@ export default function Brasilia() {
   );
 }
 
-/** O chão claro vira a terra vermelha de Brasília, camada por camada. */
+/** O chão da pradaria vira a terra vermelha de Brasília, camada por camada. */
 function Strata() {
   return (
     <svg

@@ -494,18 +494,69 @@
       "explorador": "explorador",
       "natal": "natal"
     },
-    "clipsTitle": "Trechos em movimento",
+    "clipsTitle": "Vídeos no ar",
     "watch": "Assistir ao trecho",
     "full": "Ver completo no YouTube",
     "clips": {
-      "cavuca": {
+      "panela": {
+        "title": "A panela que parou de chiar",
+        "text": "Pressão, válvula e o que fazer quando ela se cala."
+      },
+      "panetone": {
+        "title": "O panetone de cabeça para baixo",
+        "text": "Por que ele precisa dormir pendurado."
+      },
+      "elevador": {
+        "title": "E se os cabos arrebentarem?",
+        "text": "Cabos, contrapeso e freio de um elevador."
+      },
+      "girassol": {
         "title": "O giro do girassol",
-        "text": "Cavuca explica vetores e proporção áurea. Cena 3D low poly em three.js."
+        "text": "Vetores e proporção áurea: por que não sobra buraco."
+      },
+      "cadeado": {
+        "title": "Um cadeado por dentro",
+        "text": "Como dois ferrinhos enganam os pinos."
+      },
+      "relogio": {
+        "title": "O relógio sem pilha",
+        "text": "De onde vem a força e como ela chega aos ponteiros."
+      },
+      "noel": {
+        "title": "O telefone do Papai Noel",
+        "text": "A ligação que pôs um trenó no radar."
+      },
+      "beijo": {
+        "title": "O beijo e a chave",
+        "text": "Como a sua TV prova que é de confiança."
       },
       "gps": {
         "title": "Como o GPS te encontra",
-        "text": "Satélites, esferas e relógios em 3D, desenhados com WebGL."
+        "text": "Satélites, esferas e relógios em 3D."
       }
+    },
+    "channel": "Ver o canal",
+    "series": {
+      "cavuca": {
+        "name": "Cavuca",
+        "text": "Uma toupeira que abre objetos do dia a dia. Cenas 3D low poly em three.js."
+      },
+      "cismundo": {
+        "name": "Cismundo",
+        "text": "Um cão-da-pradaria que cisma com o que ninguém repara. Histórias desenhadas em 2D e explicações em 3D."
+      }
+    },
+    "castTitle": "E tem um elenco inteiro.",
+    "castText": "Estes são os vizinhos do Cismundo. Cada plano da cena se move num ritmo, e a diferença entre eles cria a profundidade.",
+    "cast": {
+      "heroi": "Cismundo: clique para dar um susto",
+      "impostor": "o impostor",
+      "filhote": "o filhote",
+      "prima": "a prima",
+      "carregador": "o carregador",
+      "smoking": "o de smoking alugado",
+      "assistente": "o assistente",
+      "porteiro": "o porteiro"
     }
   },
   "desk": {

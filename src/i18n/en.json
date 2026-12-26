@@ -494,18 +494,69 @@
       "explorador": "explorer",
       "natal": "Christmas"
     },
-    "clipsTitle": "Clips in motion",
+    "clipsTitle": "Videos out now",
     "watch": "Watch the clip",
     "full": "Watch in full on YouTube",
     "clips": {
-      "cavuca": {
+      "panela": {
+        "title": "The cooker that went quiet",
+        "text": "Pressure, a valve and what to do when it goes silent."
+      },
+      "panetone": {
+        "title": "The upside-down panettone",
+        "text": "Why it has to sleep hanging."
+      },
+      "elevador": {
+        "title": "What if the cables snap?",
+        "text": "An elevator’s cables, counterweight and brakes."
+      },
+      "girassol": {
         "title": "The sunflower’s turn",
-        "text": "Cavuca explains vectors and the golden ratio. A low poly 3D scene in three.js."
+        "text": "Vectors and the golden ratio: why no gap is left."
+      },
+      "cadeado": {
+        "title": "Inside a padlock",
+        "text": "How two thin picks fool the pins."
+      },
+      "relogio": {
+        "title": "The watch with no battery",
+        "text": "Where the power comes from and how it reaches the hands."
+      },
+      "noel": {
+        "title": "Santa’s telephone",
+        "text": "The call that put a sleigh on the radar."
+      },
+      "beijo": {
+        "title": "The kiss and the key",
+        "text": "How your TV proves it can be trusted."
       },
       "gps": {
         "title": "How GPS finds you",
-        "text": "Satellites, spheres and clocks in 3D, drawn with WebGL."
+        "text": "Satellites, spheres and clocks in 3D."
       }
+    },
+    "channel": "Visit the channel",
+    "series": {
+      "cavuca": {
+        "name": "Cavuca",
+        "text": "A mole who opens up everyday objects. Low poly 3D scenes in three.js, in Portuguese."
+      },
+      "cismundo": {
+        "name": "Cismundo",
+        "text": "A prairie dog who can’t let go of what nobody notices. Stories drawn in 2D, explanations in 3D, in Portuguese."
+      }
+    },
+    "castTitle": "And there is a whole cast.",
+    "castText": "These are Cismundo’s neighbors. Each plane of the scene moves at its own pace, and the difference between them creates depth.",
+    "cast": {
+      "heroi": "Cismundo: click to startle him",
+      "impostor": "the impostor",
+      "filhote": "the pup",
+      "prima": "the cousin",
+      "carregador": "the porter",
+      "smoking": "the one in the rented tux",
+      "assistente": "the assistant",
+      "porteiro": "the doorman"
     }
   },
   "desk": {
